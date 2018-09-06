@@ -68,3 +68,29 @@ or not arrive at all.**
 connected to another socket in order to be used**. :fire: :sparkling_heart::heartpulse:
 * In the Internet domain, datagram sockets employ the User Datagram Protocol
 (UDP), and stream sockets (usually) employ the Transmission Control Protocol (TCP).
+
+### Socket system calls
+* The key socket system calls are the following:
+  - The `socket() `system call creates a new socket.
+  - The `bind() `system call binds a socket to an address. Usually, a server employs
+this call to bind its socket to a well-known address so that clients can locate
+the socket.
+  - The `listen()` system call allows a **stream socket** :fire: to accept incoming connections
+from other sockets.
+  - The `accept()` system call accepts a connection from a peer application on a listening stream socket, and optionally returns the address of the peer socket.
+  - The `connect()` system call establishes a connection with another socket.
+
+* Socket I/O can be performed using the conventional `read()` and `write()` system calls, or using a range of socket-specific system calls (e.g., `send()`, `recv()`, `sendto()`, and `recvfrom()`).
+
+* **By default, these system calls block if the I/O operation can’t be completed
+immediately.**
+
+* Nonblocking I/O is also possible, by using the `fcntl()` **F_SETFL**
+operation (Section 5.3) to enable the **O_NONBLOCK** open file status flag.
+
+  - On Linux, we can call `ioctl(fd, FIONREAD, &cnt)` to obtain the number of
+unread bytes available on the stream socket referred to by the file descriptor
+`fd`.
+  - For a **datagram socket**, this operation returns the **number of bytes in the
+next unread datagram** (which may be zero if the next datagram is of zero
+length), or zero if there are no pending datagrams
