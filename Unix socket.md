@@ -94,3 +94,41 @@ unread bytes available on the stream socket referred to by the file descriptor
   - For a **datagram socket**, this operation returns the **number of bytes in the
 next unread datagram** (which may be zero if the next datagram is of zero
 length), or zero if there are no pending datagrams
+
+### Creating a Socket: `socket()`
+* The socket() system call creates a new socket.
+  ```c
+  #include <sys/socket.h>
+  int socket(int domain, int type, int protocol);
+  //Returns file descriptor on success, or –1 on error
+  ```
+
+* The `domain` argument specifies the communication domain for the socket.
+* The type argument specifies the socket type.
+* This argument is usually specified as either
+`SOCK_STREAM`, to create a stream socket, or `SOCK_DGRAM`, to create a datagram socket
+* The protocol argument is always specified as 0 for the socket types we describe in
+this book
+* Nonzero `protocol` values are used with some socket types that we don’t
+describe. For example, protocol is specified as `IPPROTO_RAW` for raw sockets (`SOCK_RAW`).
+
+* **On success, `socket()` returns a file descriptor used to refer to the newly created socket in later system calls.**
+
+### Binding a Socket to an Address: `bind()`
+* The `bind()` system call binds a socket to an address.
+  ```c
+  #include <sys/socket.h>
+  int bind(int sockfd, const struct sockaddr *addr, socklen_t addrlen);
+  //Returns 0 on success, or –1 on error
+  ```
+
+* The `sockfd` argument is a file descriptor obtained from a previous call to `socket()`.
+* The `addr` argument is a pointer to a structure specifying the address to which this socket is to be bound. The type of structure passed in this argument depends on the socket domain.
+* The `addrlen` argument specifies the size of the address structure.
+* The `socklen_t` data type used for the `addrlen` argument is an integer type specified by SUSv3.
+
+* **Typically, we bind a server’s socket to a well-known address—that is, a fixed
+address that is known in advance to client applications that need to communicate
+with that server**.
+
+### Generic Socket Address Structures: `struct sockaddr`
