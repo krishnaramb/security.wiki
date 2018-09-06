@@ -29,3 +29,42 @@ still the most widely used.
 
 * socket domain summary:
  ![pointer](images/socket_domain.PNG)
+
+### Socket types
+* **Every sockets implementation provides at least two types of sockets: stream and
+datagram. These socket types are supported in both the UNIX and the Internet
+domains**.
+![pointer](images/socket_types.PNG)
+
+* _Stream sockets_ (**SOCK_STREAM**) provide a reliable, bidirectional, byte-stream communication
+channel. By the terms in this description, we mean the following:
+* _Reliable_ means that we are guaranteed that either the transmitted data will
+arrive intact at the receiving application, exactly as it was transmitted by the
+sender (assuming that neither the network link nor the receiver crashes), or
+that we’ll receive notification of a probable failure in transmission.
+* _Bidirectional_ means that data may be transmitted in either direction between
+two sockets.
+* _Byte-stream_ means that, as with pipes, there is no concept of message boundaries
+
+* A **stream socket** is similar to using a pair of pipes to allow bidirectional communication between two applications, with the difference that (Internet domain) sockets permit communication over a network.
+* Stream sockets operate in connected pairs. For this reason, stream sockets are
+described as **connection-oriented**.
+* The term _**peer socket**_ refers to the socket at the other
+end of a connection; _**peer address**_ denotes the address of that socket; and _**peer
+application**_ denotes the application utilizing the peer socket.
+* Sometimes, the term _**remote**_ (or _**foreign**_) is used synonymously with _**peer**_.
+* Analogously, sometimes the term
+local is used to refer to the application, socket, or address for this end of the connection
+* **A stream socket can be connected to only one peer** :boom:
+
+* _Datagram sockets_ (**SOCK_DGRAM)** allow data to be exchanged in the form of messages called **datagrams**.
+* With datagram sockets, **message boundaries are preserved**,:heartpulse:
+but **data transmission is not reliable**
+* **Messages may arrive out of order, be duplicated,
+or not arrive at all.**
+* **Datagram sockets** are an example of the more generic concept of a
+**connectionless socket**.
+* **Unlike a stream socket, a datagram socket doesn’t need to be
+connected to another socket in order to be used**. :fire: :sparkling_heart::heartpulse:
+* In the Internet domain, datagram sockets employ the User Datagram Protocol
+(UDP), and stream sockets (usually) employ the Transmission Control Protocol (TCP).
