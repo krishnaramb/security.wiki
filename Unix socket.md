@@ -11,3 +11,21 @@ either on the same host (computer) or on different hosts connected by a network.
   fd = socket(domain, type, protocol);
   ```
 * For all applications described in this book, **protocol is always specified as `0`**.
+
+### Communication domains
+* Sockets exist in a _**communication domain**_, which determines:
+  - the method of identifying a socket (i.e., **the format of a socket “address”**); and
+  - the range of communication (i.e., either between applications on the same host
+or between applications on different hosts connected via a network).
+* Modern Operating system supports
+  - The _**UNIX (AF_UNIX)**_ domain allows communication **between applications on
+the same host**.:sparkling_heart:
+  - The _**IPv4 (AF_INET)**_ domain allows communication between applications running
+**on hosts connected via** an Internet Protocol version 4 **(IPv4)** network.
+  - The _**IPv6 (AF_INET6)**_ domain allows communication between applications running
+**on hosts connected via** an Internet Protocol version 6 **(IPv6)** network.
+Although IPv6 is designed as the successor to IPv4, the latter protocol is currently
+still the most widely used.  
+
+* socket domain summary:
+ ![pointer](images/socket_domain.PNG)
