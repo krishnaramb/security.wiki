@@ -44,7 +44,7 @@ sender (assuming that neither the network link nor the receiver crashes), or
 that we’ll receive notification of a probable failure in transmission.
 * _Bidirectional_ means that data may be transmitted in either direction between
 two sockets.
-* _Byte-stream_ means that, as with pipes, there is no concept of message boundaries
+* **_Byte-stream_ means that, as with pipes, there is no concept of message boundaries**
 
 * A **stream socket** is similar to using a pair of pipes to allow bidirectional communication between two applications, with the difference that (Internet domain) sockets permit communication over a network.
 * Stream sockets operate in connected pairs. For this reason, stream sockets are
