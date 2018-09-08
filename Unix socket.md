@@ -128,6 +128,6 @@ describe. For example, protocol is specified as `IPPROTO_RAW` for raw sockets (`
 
 * **Typically, we bind a server’s socket to a well-known address—that is, a fixed
 address that is known in advance to client applications that need to communicate
-with that server**.
+with that server**.:two_hearts: :sparkling_heart: :hibiscus:
 
 ### Generic Socket Address Structures: `struct sockaddr`
