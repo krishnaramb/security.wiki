@@ -4,7 +4,7 @@
 either on the same host (computer) or on different hosts connected by a network.
 * In a typical client-server scenario, applications communicate using sockets as follows:
   - Each application creates a socket. A socket is the **“apparatus”** that allows communication, and both applications require one.
-  - The server binds its socket to a **well-known address** (name) so that **clients can locate it**. :boom::punch:::hibiscus:
+  - **The server binds its socket to a well-known address (name) so that clients can locate it.** :boom::punch:::hibiscus:
 
 * A socket is created using the `socket()` system call, which returns a **file descriptor** used to refer to the socket in subsequent system calls: :two_hearts::cherry_blossom:
   ```c
@@ -31,9 +31,9 @@ still the most widely used.
  ![pointer](images/socket_domain.PNG)
 
 ### Socket types
-* **Every sockets implementation provides at least two types of sockets: stream and
-datagram. These socket types are supported in both the UNIX and the Internet
-domains**.
+* Every sockets implementation provides at least two types of sockets: **stream and
+datagram**:four_leaf_clover::tulip:. These socket types are supported in both the UNIX and the Internet
+domains.
 ![pointer](images/socket_types.PNG)
 
 * _Stream sockets_ (**SOCK_STREAM**) provide a reliable, bidirectional, byte-stream communication
