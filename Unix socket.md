@@ -27,7 +27,7 @@ the same host**.:sparkling_heart:
 Although IPv6 is designed as the successor to IPv4, the latter protocol is currently
 still the most widely used.  
 
-* socket domain summary:
+### socket domain summary
  ![pointer](images/socket_domain.PNG)
 
 ### Socket types
