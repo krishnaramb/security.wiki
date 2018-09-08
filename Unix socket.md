@@ -145,3 +145,10 @@ with that server**.:two_hearts: :sparkling_heart: :hibiscus:
                                       according to socket domain) */
   };
   ```
+
+* This structure serves as a template for all of the domain-specific address structures
+* Each of these address structures begins with a `family` field corresponding to the
+`sa_family` field of the `sockaddr` structure. (The `sa_family_t` data type is an integer type
+specified in SUSv3.)
+* The value in the `family` field is sufficient to determine the size
+and format of the address stored in the remainder of the structure.
