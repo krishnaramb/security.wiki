@@ -104,10 +104,9 @@ length), or zero if there are no pending datagrams
   ```
 
 * The `domain` argument specifies the communication domain for the socket.
-* The type argument specifies the socket type.
-* This argument is usually specified as either
-`SOCK_STREAM`, to create a stream socket, or `SOCK_DGRAM`, to create a datagram socket
-* The protocol argument is always specified as 0 for the socket types we describe in
+* The `type` argument specifies the socket type. This argument is usually specified as either
+`SOCK_STREAM`, to create a stream socket, or `SOCK_DGRAM`, to create a datagram socket :boom:
+* The `protocol` argument is always specified as `0` for the socket types we describe in
 this book
 * Nonzero `protocol` values are used with some socket types that we don’t
 describe. For example, protocol is specified as `IPPROTO_RAW` for raw sockets (`SOCK_RAW`).
