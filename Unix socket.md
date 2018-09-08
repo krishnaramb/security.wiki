@@ -137,7 +137,7 @@ with that server**.:two_hearts: :sparkling_heart: :hibiscus:
 * However, because system calls such as **`bind()` are generic to all socket domains**,:two_hearts: they **must be able to accept address structures of any type**:punch::punch:.
 * In order to permit this, **the sockets API defines a generic address structure, `struct sockaddr`.**
 * **The only purpose for this type is to cast the various domain-specific address structures to a single type for use as arguments in the socket system calls**. ::thumbsup:
-* The sockaddr structure is typically defined as follows:
+* The `sockaddr` structure is typically defined as follows:
   ```c
   struct sockaddr {
     sa_family_t sa_family;          /* Address family (AF_* constant) */
