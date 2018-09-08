@@ -71,11 +71,11 @@ connected to another socket in order to be used**. :fire: :sparkling_heart::hear
 
 ### Socket system calls
 * The key socket system calls are the following:
-  - **The `socket() `system call creates a new socket.**
-  - **The `bind() `system call binds a socket to an address. Usually, a server employs
+  - The `socket() `system call creates a new socket.
+  - The `bind() `system call binds a socket to an address. Usually, a server employs
 this call to bind its socket to a well-known address so that clients can locate
-the socket.**
-  - **The `listen()` system call allows a stream socket :fire: to accept incoming connections**
+the socket.
+  - The `listen()` system call allows a **stream socket** :fire: to accept incoming connections
 from other sockets.
   - The `accept()` system call accepts a connection from a peer application on a listening stream socket, and optionally returns the address of the peer socket.
   - The `connect()` system call establishes a connection with another socket.
