@@ -131,3 +131,17 @@ address that is known in advance to client applications that need to communicate
 with that server**.:two_hearts: :sparkling_heart: :hibiscus:
 
 ### Generic Socket Address Structures: `struct sockaddr`
+* The `addr` and `addrlen` arguments to `bind()` require some further explanation
+* If we look at [above](#socket-domain-summary), we see that each socket domain uses a different address format. For example, **UNIX domain** sockets use **pathnames**, while **Internet domain** sockets use the combination of an **IP address plus a port number**
+* For each socket domain, a different structure type is defined to store a socket address
+* However, because system calls such as **`bind()` are generic to all socket domains**,:two_hearts: they **must be able to accept address structures of any type**:punch::punch:.
+* In order to permit this, **the sockets API defines a generic address structure, `struct sockaddr`.**
+* **The only purpose for this type is to cast the various domain-specific address structures to a single type for use as arguments in the socket system calls**. ::thumbsup:
+* The sockaddr structure is typically defined as follows:
+  ```c
+  struct sockaddr {
+    sa_family_t sa_family;          /* Address family (AF_* constant) */
+    char sa_data[14];               /* Socket address (size varies
+                                      according to socket domain) */
+  };
+  ```
