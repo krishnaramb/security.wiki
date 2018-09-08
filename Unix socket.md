@@ -4,18 +4,18 @@
 either on the same host (computer) or on different hosts connected by a network.
 * In a typical client-server scenario, applications communicate using sockets as follows:
   - Each application creates a socket. A socket is the **“apparatus”** that allows communication, and both applications require one.
-  - The server binds its socket to a **well-known address** (name) so that **clients can locate it**. :boom:
+  - The server binds its socket to a **well-known address** (name) so that **clients can locate it**. :boom::punch:::hibiscus:
 
-* A socket is created using the `socket()` system call, which returns a **file descriptor** used to refer to the socket in subsequent system calls: :two_hearts:
-  ```
+* A socket is created using the `socket()` system call, which returns a **file descriptor** used to refer to the socket in subsequent system calls: :two_hearts::cherry_blossom:
+  ```c
   fd = socket(domain, type, protocol);
   ```
 * For all applications described in this book, **protocol is always specified as `0`**.
 
 ### Communication domains
 * Sockets exist in a _**communication domain**_, which determines:
-  - the method of identifying a socket (i.e., **the format of a socket “address”**); and
-  - the range of communication (i.e., either between applications on the same host
+  - **the method of identifying a socket** (i.e., **the format of a socket “address”**); and
+  - **the range of communication** (i.e., either between applications on the same host
 or between applications on different hosts connected via a network).
 * Modern Operating system supports
   - The _**UNIX (AF_UNIX)**_ domain allows communication **between applications on
