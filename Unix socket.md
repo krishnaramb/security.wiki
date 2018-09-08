@@ -112,7 +112,7 @@ this book
 describe. For example, protocol is specified as `IPPROTO_RAW` for raw sockets (`SOCK_RAW`).
 
 * **On success, `socket()` returns a file descriptor used to refer to the newly created socket in later system calls.**
-
+* Upon successful completion, `socket() `shall return a **non-negative integer**, the socket file descriptor. Otherwise, a value of `-1` shall be returned and `errno` set to indicate the error. :two_hearts: :sparkling_heart: :hibiscus:
 ### Binding a Socket to an Address: `bind()`
 * The `bind()` system call binds a socket to an address.
   ```c
