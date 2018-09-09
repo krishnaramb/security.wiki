@@ -249,3 +249,17 @@ actually copied into the buffer.** :heartbeat:
 * **If we are not interested in the address of the peer socket, then `addr` and `addrlen`
 should be specified as `NULL` and `0`, respectively**. (If desired, we can retrieve the peer’s
 address later using the `getpeername()` system call)
+
+### Connecting to a Peer Socket: connect()
+* **The `connect()` system call connects the active socket referred to by the file descriptor
+`sockfd` to the listening socket whose address is specified by `addr` and `addrlen`**.
+  ```c
+  #include <sys/socket.h>
+  int connect(int sockfd, const struct sockaddr *addr, socklen_t addrlen);
+  //Returns 0 on success, or –1 on error
+  ```
+* The addr and addrlen arguments are specified in the same way as the corresponding
+arguments to `bind()`.
+* If `connect()` fails and we wish to reattempt the connection, then SUSv3 specifies
+that the portable method of doing so is to close the socket, create a new socket, and
+reattempt the connection with the new socket
