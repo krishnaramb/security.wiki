@@ -237,3 +237,15 @@ further connections. :punch:
 * **A typical server application creates one listening socket, binds
 it to a well-known address, and then handles all client requests by accepting connections
 via that socket.**
+
+* **The remaining arguments to `accept()` return the address of the peer socket.** :thumbsup:
+* The `addr` argument points to a structure that is used to return the socket address. The type
+of this argument depends on the socket domain (as for `bind()`).
+* The `addrlen` argument is a value-result argument. **It points to an integer that,
+prior to the call, must be initialized to the size of the buffer pointed to by `addr`, so
+that the kernel knows how much space is available to return the socket address.** :cupid::revolving_hearts::sparkling_heart:
+* **Upon return from `accept()`, this integer is set to indicate the number of bytes of data
+actually copied into the buffer.** :heartbeat:
+* **If we are not interested in the address of the peer socket, then `addr` and `addrlen`
+should be specified as `NULL` and `0`, respectively**. (If desired, we can retrieve the peer’s
+address later using the `getpeername()` system call)
