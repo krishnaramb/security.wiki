@@ -191,3 +191,49 @@ is referred to as performing a passive open.**
 * **In most applications that employ stream sockets, the server performs the passive
 open, and the client performs the active open.**
 ![pointer](images/stream_socket_flow.PNG)
+
+### Listening for Incoming Connections: listen()
+* The `listen()` system call marks the stream socket referred to by the file descriptor
+`sockfd` as passive. The socket will subsequently be used to accept connections from
+other (active) sockets.
+  ```c
+  #include <sys/socket.h>
+  int listen(int sockfd, int backlog);
+  //Returns 0 on success, or –1 on error
+  ```
+* **We can’t apply `listen() `to a connected socket—that is, a socket on which a `connect()`
+has been successfully performed or a socket returned by a call to `accept()`.** ::revolving_hearts::cupid:
+* To understand the purpose of the `backlog` argument, we first observe that the
+client may call `connect()` before the server calls `accept()`. This could happen, for
+  example, because the server is busy handling some other `client(s)`. **This results in a
+  pending connection**, as illustrated in Figure 56-2.
+![pointer](images/pending_socket_connection.PNG)
+* The kernel must record some information about each pending connection request
+so that a subsequent `accept()` can be processed. **The `backlog` argument allows us to
+limit the number of such pending connections** :cupid:
+* Connection requests up to this limit (backlog)
+succeed immediately
+* **Further connection requests block until a pending connection
+is accepted (via `accept()`), and thus removed from the queue of pending connections.** :four_leaf_clover::hibiscus::fire:
+
+
+### Accepting a Connection: accept()
+* The `accept()` system call accepts an incoming connection on the listening stream
+socket referred to by the file descriptor `sockfd`.
+* **If there are no pending connections
+when `accept()` is called, the call blocks until a connection request arrives.**
+  ```c
+  #include <sys/socket.h>
+  int accept(int sockfd, struct sockaddr *addr, socklen_t *addrlen);
+  //Returns file descriptor on success, or –1 on error
+  ```
+* **The key point to understand about `accept()` is that it creates a new socket, and it is
+this new socket that is connected to the peer socket that performed the `connect()`.** :hibiscus::cupid::revolving_hearts:
+* **A file descriptor for the connected socket is returned as the function result of the
+`accept()` call.** :punch::punch:
+* The listening socket (`sockfd`) remains open, and can be used to accept
+further connections. :punch:
+
+* **A typical server application creates one listening socket, binds
+it to a well-known address, and then handles all client requests by accepting connections
+via that socket.**
