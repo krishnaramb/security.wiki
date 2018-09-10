@@ -297,3 +297,31 @@ acknowledgement protocol into our application**
 explicit acknowledgement message passed back to us from the peer
 * we describe the `shutdown()` system call, which provides finer
 control of how a stream socket connection is closed.
+
+### UNIX Domain Socket Addresses: struct sockaddr_un
+* In the UNIX domain, a socket address takes the form of a pathname, and the
+domain-specific socket address structure is defined as follows:
+```c
+struct sockaddr_un {
+  sa_family_t sun_family;     // Always AF_UNIX
+  char sun_path[108];         // Null-terminated socket pathname
+};
+```
+* In order to bind a UNIX domain socket to an address, we initialize a
+`sockaddr_un` structure, and then pass a (cast) pointer to this structure as the `addr`
+argument to `bind()`, and specify `addrlen `as the size of the structure, as shown below
+```c
+//Binding a UNIX domain socket
+const char *SOCKNAME = "/tmp/mysock";
+int sfd;
+struct sockaddr_un addr;
+sfd = socket(AF_UNIX, SOCK_STREAM, 0);          // Create socket
+if (sfd == -1)
+errExit("socket");
+memset(&addr, 0, sizeof(struct sockaddr_un));   //Clear structure
+addr.sun_family = AF_UNIX;                      // UNIX domain address
+strncpy(addr.sun_path, SOCKNAME, sizeof(addr.sun_path) - 1);
+if (bind(sfd, (struct sockaddr *) &addr, sizeof(struct sockaddr_un)) == -1)
+  errExit("bind");
+```
+j
