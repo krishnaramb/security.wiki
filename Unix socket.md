@@ -258,8 +258,42 @@ address later using the `getpeername()` system call)
   int connect(int sockfd, const struct sockaddr *addr, socklen_t addrlen);
   //Returns 0 on success, or –1 on error
   ```
-* The addr and addrlen arguments are specified in the same way as the corresponding
+* The `addr` and `addrlen` arguments are specified in the same way as the corresponding
 arguments to `bind()`.
 * If `connect()` fails and we wish to reattempt the connection, then SUSv3 specifies
 that the portable method of doing so is to close the socket, create a new socket, and
 reattempt the connection with the new socket
+
+### I/O on Stream Sockets
+* A pair of connected stream sockets provides a bidirectional communication channel
+between the two endpoints. Figure 56-3 shows what this looks like in the UNIX
+domain.
+ ![pointer](images/bidirectional_comm_channel.PNG)
+
+ * The semantics of I/O on connected stream sockets are similar to those for pipes:
+ * To perform I/O, we use the `read()` and `write()` system calls (or the socket-specific
+`send()` and `recv()`, which we describe in Section 61.3). Since sockets are bidirectional,
+both calls may be used on each end of the connection.
+* A socket may be closed using the `close()` system call or as a consequence of the
+application terminating. Afterward, when the peer application attempts to
+read from the other end of the connection, it receives `end-of-file` (once all buffered
+data has been read).
+* If the peer application attempts to write to its socket,
+it receives a `SIGPIPE` signal, and the system call fails with the error `EPIPE`.
+* the usual way of dealing with this possibility is to ignore
+the `SIGPIPE` signal and find out about the closed connection via the `EPIPE` error
+
+
+### Connection Termination: close()
+* The usual way of terminating a stream socket connection is to call `close()`.
+* **If multiple file descriptors refer to the same socket, then the connection is terminated when all
+of the descriptors are closed.**
+* Suppose that, after we close a connection, the peer application crashes or otherwise
+fails to read or correctly process the data that we previously sent to it.
+* In this case, we have no way of knowing that an error occurred. If we need to ensure that
+the data was successfully read and processed, **then we must build some type of
+acknowledgement protocol into our application**
+* This normally consists of an
+explicit acknowledgement message passed back to us from the peer
+* we describe the `shutdown()` system call, which provides finer
+control of how a stream socket connection is closed.
