@@ -307,8 +307,8 @@ struct sockaddr_un {
   char sun_path[108];         // Null-terminated socket pathname
 };
 ```
-* In order to bind a UNIX domain socket to an address, we initialize a
-`sockaddr_un` structure, and **then pass a (cast) pointer**:punch::punch: to this structure as the `addr`
+* In order **to bind a UNIX domain socket to an address**, we **initialize a
+`sockaddr_un` structure**:revolving_hearts:, and **then pass a (cast) pointer**:punch::punch: to this structure as the `addr`
 argument to `bind()`, and **specify `addrlen `as the size of the structure** :revolving_hearts:, as shown below
 ```c
 //Binding a UNIX domain socket
