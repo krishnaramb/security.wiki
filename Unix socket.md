@@ -308,8 +308,8 @@ struct sockaddr_un {
 };
 ```
 * In order to bind a UNIX domain socket to an address, we initialize a
-`sockaddr_un` structure, and then pass a (cast) pointer to this structure as the `addr`
-argument to `bind()`, and specify `addrlen `as the size of the structure, as shown below
+`sockaddr_un` structure, and **then pass a (cast) pointer**:punch::punch: to this structure as the `addr`
+argument to `bind()`, and **specify `addrlen `as the size of the structure** :revolving_hearts:, as shown below
 ```c
 //Binding a UNIX domain socket
 const char *SOCKNAME = "/tmp/mysock";
