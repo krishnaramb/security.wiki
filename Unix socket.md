@@ -326,3 +326,18 @@ strncpy(addr.sun_path, SOCKNAME, sizeof(addr.sun_path) - 1);
 if (bind(sfd, (struct sockaddr *) &addr, sizeof(struct sockaddr_un)) == -1)
   errExit("bind");
 ```
+* The use of the `memset()` call above ensures that all of the structure fields
+have the value `0`.
+* **The subsequent `strncpy()` call takes advantage of this by specifying
+its final argument as one less than the size of the `sun_path` field, to ensure that this
+field always has a terminating null byte**  :fire::thumbsup:
+
+* Using `memset()` to zero out the entire structure,
+rather than initializing individual fields, ensures that any nonstandard fields
+that are provided by some implementations are also initialized to `0`.
+
+* **When used to bind a UNIX domain socket, `bind() `creates an entry in the file system.**  :sparkling_heart::hibiscus:(Thus, a directory specified as part of the socket pathname needs to be accessible and writable.:boom:)
+* The ownership of the file is determined according to the usual rules for file creation (read further for ownership rules)
+* The file is marked as a socket
+* **When `stat()` is applied to this pathname, it returns the value `S_IFSOCK` in the file-type component of
+the `st_mode` field of the `stat structure`**
