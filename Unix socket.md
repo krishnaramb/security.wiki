@@ -284,7 +284,7 @@ it receives a `SIGPIPE` signal, and the system call fails with the error `EPIPE`
 the `SIGPIPE` signal and find out about the closed connection via the `EPIPE` error
 
 
-### Connection Termination: close()
+### Connection Termination: _close()_
 * The usual way of terminating a stream socket connection is to call `close()`.
 * **If multiple file descriptors refer to the same socket, then the connection is terminated when all
 of the descriptors are closed.**
@@ -298,7 +298,7 @@ explicit acknowledgement message passed back to us from the peer
 * we describe the `shutdown()` system call, which provides finer
 control of how a stream socket connection is closed.
 
-### UNIX Domain Socket Addresses: struct sockaddr_un
+### UNIX Domain Socket Addresses: _struct sockaddr_un_
 * In the UNIX domain, a socket address takes the form of a pathname, and the
 domain-specific socket address structure is defined as follows:
 ```c
