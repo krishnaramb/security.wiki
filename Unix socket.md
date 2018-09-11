@@ -401,7 +401,7 @@ next client. (We consider server design in more detail in Chapter 60.)
 #define SV_SOCK_PATH "/tmp/us_xfr"
 #define BUF_SIZE 100
 ```
-* A simple UNIX domain stream socket server
+* **A simple UNIX domain stream socket server**
 ```c
 //sockets/us_xfr_sv.c
 #include "us_xfr.h"
@@ -448,7 +448,7 @@ int main(int argc, char *argv[])
     while ((numRead = read(cfd, buf, BUF_SIZE)) > 0)
       if (write(STDOUT_FILENO, buf, numRead) != numRead)
         fatal("partial/failed write");
-        
+
     if (numRead == -1)
       errExit("read");
 
@@ -457,7 +457,7 @@ int main(int argc, char *argv[])
   }
 }
 ```
-
+* **A simple UNIX domain stream socket client**
 
 ```c
 //sockets/us_xfr_cl.c
