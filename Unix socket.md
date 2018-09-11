@@ -382,3 +382,68 @@ design technique.
 socket, we can create a simple **denial-of-service attack**.
 * **Real-world applications should `bind()` UNIX domain sockets to absolute pathnames in suitably secured
 directories.** :hibiscus::cupid::four_leaf_clover:
+
+### Stream Sockets in the UNIX Domain
+* We now present a simple client-server application that uses stream sockets in the
+UNIX domain.
+* The client program  connects to the server, and uses
+the connection to transfer data from its standard input to the server.
+* The server program accepts client connections, and transfers all data sent on the
+connection by the client to standard output.
+* The server is a simple example of **an iterative server—a server** that handles one client at a time before proceeding to the
+next client. (We consider server design in more detail in Chapter 60.)
+```c
+//sockets/us_xfr.h
+//Header file for us_xfr_sv.c and us_xfr_cl.c
+#include <sys/un.h>
+#include <sys/socket.h>
+#include "tlpi_hdr.h"
+#define SV_SOCK_PATH "/tmp/us_xfr"
+#define BUF_SIZE 100
+```
+
+```c
+#include "us_xfr.h"
+#define BACKLOG 5
+int main(int argc, char *argv[])
+{
+  struct sockaddr_un addr;
+  int sfd, cfd;
+  ssize_t numRead;
+  char buf[BUF_SIZE];
+  sfd = socket(AF_UNIX, SOCK_STREAM, 0);
+  if (sfd == -1)
+    errExit("socket");
+
+  /* Construct server socket address, bind socket to it,
+  and make this a listening socket */
+
+  if (remove(SV_SOCK_PATH) == -1 && errno != ENOENT)
+    errExit("remove-%s", SV_SOCK_PATH);
+  memset(&addr, 0, sizeof(struct sockaddr_un));
+  addr.sun_family = AF_UNIX;
+  strncpy(addr.sun_path, SV_SOCK_PATH, sizeof(addr.sun_path) - 1);
+  if (bind(sfd, (struct sockaddr *) &addr, sizeof(struct sockaddr_un)) == -1)
+    errExit("bind");
+  if (listen(sfd, BACKLOG) == -1)
+    errExit("listen");
+  for (;;) { /* Handle client connections iteratively */
+    /* Accept a connection. The connection is returned on a new
+    socket, 'cfd'; the listening socket ('sfd') remains open
+    and can be used to accept further connections. */
+    cfd = accept(sfd, NULL, NULL);
+    if (cfd == -1)
+      errExit("accept");
+
+    /* Transfer data from connected socket to stdout until EOF */
+    while ((numRead = read(cfd, buf, BUF_SIZE)) > 0)
+    if (write(STDOUT_FILENO, buf, numRead) != numRead)
+      fatal("partial/failed write");
+    if (numRead == -1)
+      errExit("read");
+
+    if (close(cfd) == -1)
+      errMsg("close");
+  }
+}
+```
