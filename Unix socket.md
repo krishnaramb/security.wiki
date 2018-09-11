@@ -1,19 +1,20 @@
 ### contents
-[1. Unix Socket](#unix-socket)  
-[2. Communication domains](#communication-domains)  
-3. socket domain summary
-4. Socket types
-5. Socket system calls
-6. Creating a Socket: `socket()`
-7. Binding a Socket to an Address: `bind()`
-8. Generic Socket Address Structures: `struct sockaddr`
-9. Active and passive sockets
-10. Listening for Incoming Connections: listen()
-11. Accepting a Connection: accept()
-12. Connecting to a Peer Socket: connect()
-13. I/O on Stream Sockets
-14. Connection Termination: _close()_
-15. UNIX Domain Socket Addresses: _struct sockaddr_un_
+[1. Unix Socket](#unix-socket)   
+[2. Communication domains](#communication-domains)    
+[3. socket domain summary](#socket-domain-summary)  
+[4. Socket types](#socket-types)  
+[5. Socket system calls](#socket-system-calls)  
+[6. Creating a Socket: `socket()`](#creating-a-socket-socket)  
+[7. Binding a Socket to an Address: `bind()`](#binding-a-socket-to-an-address-bind)  
+[8. Generic Socket Address Structures: `struct sockaddr`](#generic-socket-address-structures-struct-sockaddr)  
+[9. Stream Sockets](#stream-sockets)  
+[10. Active and passive sockets](#active-and-passive-sockets)  
+[11. Listening for Incoming Connections: listen()](#listening-for-incoming-connections-listen)  
+[12. Accepting a Connection: accept()](#accepting-a-connection-accept)  
+[13. Connecting to a Peer Socket: connect()](#connecting-to-a-peer-socket-connect)  
+[14. I/O on Stream Sockets](#io-on-stream-sockets)  
+[15. Connection Termination: _close()_](#connection-termination-close)  
+[16. UNIX Domain Socket Addresses: _struct sockaddr_un_](#unix-domain-socket-addresses-struct-sockaddr_un)  
 
 
 
