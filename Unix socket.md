@@ -370,4 +370,15 @@ equal sign `(=)` to the socket pathname.
 * It is usual to **bind a socket to an absolute pathname**, so that the socket resides
 at a fixed address in the file system.
 * **A socket may be bound to only one pathname; conversely, a pathname can be
-bound to only one socket.** :
+bound to only one socket.**
+* When the socket is no longer required, its pathname entry can (and generally
+should) be removed using `unlink()` (or `remove()`).
+* In most of our example programs, we bind UNIX domain sockets to pathnames in
+the `/tmp` directory, because this directory is normally present and writable on every
+system. Be aware, however, that this is generally not a good
+design technique.
+* creating files in publicly writable directories such as `/tmp` can lead to various security vulnerabilities.
+* For example, by creating a pathname in `/tmp` with the same name as that used by the application
+socket, we can create a simple **denial-of-service attack**.
+* **Real-world applications should `bind()` UNIX domain sockets to absolute pathnames in suitably secured
+directories.** :hibiscus::cupid::four_leaf_clover:
