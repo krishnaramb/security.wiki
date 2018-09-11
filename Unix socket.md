@@ -1,3 +1,22 @@
+### contents
+1. [Unix Socket](#unix-socket)
+2. [Communication domains](#communication-domains)
+3. socket domain summary
+4. Socket types
+5. Socket system calls
+6. Creating a Socket: `socket()`
+7. Binding a Socket to an Address: `bind()`
+8. Generic Socket Address Structures: `struct sockaddr`
+9. Active and passive sockets
+10. Listening for Incoming Connections: listen()
+11. Accepting a Connection: accept()
+12. Connecting to a Peer Socket: connect()
+13. I/O on Stream Sockets
+14. Connection Termination: _close()_
+15. UNIX Domain Socket Addresses: _struct sockaddr_un_
+
+
+
 ### Unix Socket
 
 * Sockets are a method of IPC that allow data to be exchanged between applications,
@@ -113,6 +132,7 @@ describe. For example, protocol is specified as `IPPROTO_RAW` for raw sockets (`
 
 * **On success, `socket()` returns a file descriptor used to refer to the newly created socket in later system calls.**
 * Upon successful completion, `socket() `shall return a **non-negative integer**, the socket file descriptor. Otherwise, a value of `-1` shall be returned and `errno` set to indicate the error. :two_hearts: :sparkling_heart: :hibiscus:. More can be found [here](http://pubs.opengroup.org/onlinepubs/009695399/functions/socket.html).
+
 ### Binding a Socket to an Address: `bind()`
 * The `bind()` system call binds a socket to an address.
   ```c
@@ -338,6 +358,15 @@ that are provided by some implementations are also initialized to `0`.
 
 * **When used to bind a UNIX domain socket, `bind() `creates an entry in the file system.**  :sparkling_heart::hibiscus:(Thus, a directory specified as part of the socket pathname needs to be accessible and writable.:boom:)
 * The ownership of the file is determined according to the usual rules for file creation (read further for ownership rules)
-* The file is marked as a socket
-* **When `stat()` is applied to this pathname, it returns the value `S_IFSOCK` in the file-type component of
+* The file is marked as a socket. **When `stat()` is applied to this pathname, it returns the value `S_IFSOCK` in the file-type component of
 the `st_mode` field of the `stat structure`**
+* When listed with `ls –l`, a UNIX domain socket is shown with the type `s`in the first column, and `ls –F` appends an
+equal sign `(=)` to the socket pathname.
+
+### The following points are worth noting about binding a UNIX domain socket:
+* **We can’t bind a socket to an existing pathname** (`bind()` fails with the error
+`EADDRINUSE`).
+* It is usual to **bind a socket to an absolute pathname**, so that the socket resides
+at a fixed address in the file system.
+* **A socket may be bound to only one pathname; conversely, a pathname can be
+bound to only one socket.** :
