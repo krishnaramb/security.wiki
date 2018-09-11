@@ -401,8 +401,9 @@ next client. (We consider server design in more detail in Chapter 60.)
 #define SV_SOCK_PATH "/tmp/us_xfr"
 #define BUF_SIZE 100
 ```
-
+* A simple UNIX domain stream socket server
 ```c
+//sockets/us_xfr_sv.c
 #include "us_xfr.h"
 #define BACKLOG 5
 int main(int argc, char *argv[])
@@ -411,6 +412,7 @@ int main(int argc, char *argv[])
   int sfd, cfd;
   ssize_t numRead;
   char buf[BUF_SIZE];
+
   sfd = socket(AF_UNIX, SOCK_STREAM, 0);
   if (sfd == -1)
     errExit("socket");
@@ -420,30 +422,74 @@ int main(int argc, char *argv[])
 
   if (remove(SV_SOCK_PATH) == -1 && errno != ENOENT)
     errExit("remove-%s", SV_SOCK_PATH);
+
   memset(&addr, 0, sizeof(struct sockaddr_un));
   addr.sun_family = AF_UNIX;
   strncpy(addr.sun_path, SV_SOCK_PATH, sizeof(addr.sun_path) - 1);
+
   if (bind(sfd, (struct sockaddr *) &addr, sizeof(struct sockaddr_un)) == -1)
     errExit("bind");
+
   if (listen(sfd, BACKLOG) == -1)
     errExit("listen");
+
   for (;;) { /* Handle client connections iteratively */
+
     /* Accept a connection. The connection is returned on a new
     socket, 'cfd'; the listening socket ('sfd') remains open
     and can be used to accept further connections. */
+
     cfd = accept(sfd, NULL, NULL);
     if (cfd == -1)
       errExit("accept");
 
     /* Transfer data from connected socket to stdout until EOF */
+
     while ((numRead = read(cfd, buf, BUF_SIZE)) > 0)
-    if (write(STDOUT_FILENO, buf, numRead) != numRead)
-      fatal("partial/failed write");
+      if (write(STDOUT_FILENO, buf, numRead) != numRead)
+        fatal("partial/failed write");
+        
     if (numRead == -1)
       errExit("read");
 
     if (close(cfd) == -1)
       errMsg("close");
   }
+}
+```
+
+
+```c
+//sockets/us_xfr_cl.c
+#include "us_xfr.h"
+int main(int argc, char *argv[])
+{
+  struct sockaddr_un addr;
+  int sfd;
+  ssize_t numRead;
+  char buf[BUF_SIZE];
+
+  sfd = socket(AF_UNIX, SOCK_STREAM, 0); /* Create client socket */
+  if (sfd == -1)
+    errExit("socket");
+
+  /* Construct server address, and make the connection */
+
+  memset(&addr, 0, sizeof(struct sockaddr_un));
+  addr.sun_family = AF_UNIX;
+  strncpy(addr.sun_path, SV_SOCK_PATH, sizeof(addr.sun_path) - 1);
+
+  if (connect(sfd, (struct sockaddr *) &addr,
+              sizeof(struct sockaddr_un)) == -1)
+    errExit("connect");
+  /* Copy stdin to socket */
+  while ((numRead = read(STDIN_FILENO, buf, BUF_SIZE)) > 0)
+    if (write(sfd, buf, numRead) != numRead)
+      fatal("partial/failed write");
+
+  if (numRead == -1)
+    errExit("read");
+
+  exit(EXIT_SUCCESS); /* Closes our socket; server sees EOF */
 }
 ```
