@@ -1,6 +1,6 @@
 ### contents
-[1. Unix Socket](#unix-socket)
-[2. Communication domains](#communication-domains)
+[1. Unix Socket](#unix-socket)  
+[2. Communication domains](#communication-domains)  
 3. socket domain summary
 4. Socket types
 5. Socket system calls
