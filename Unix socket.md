@@ -528,6 +528,19 @@ $ ./us_xfr_sv > b &
 ```
 
 ```sh
-$ ls -lF /tmp/us_xfr        Examine socket file with ls
+$ ls -lF /tmp/us_xfr                     Examine socket file with ls
 srwxr-xr-x 1 mtk users 0 Jul 18 10:48 /tmp/us_xfr=
+```
+* We then create a test file to be used as input for the client, and run the client:
+```sh
+$ cat *.c > a
+$ ./us_xfr_cl < a                       Client takes input from test file
+```
+* At this point, the child has completed. Now we terminate the server as well, and
+check that the server’s output matches the client’s input:
+```sh
+$ kill %1                               Terminate server
+[1]+ Terminated ./us_xfr_sv >b          _Shell sees server’s termination_
+$ diff a b
+$
 ```
