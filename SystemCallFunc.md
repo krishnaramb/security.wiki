@@ -13,9 +13,10 @@
   memset(&addr, 0, sizeof(struct sockaddr_un));
   ```
 ### read()[_ref_](http://pubs.opengroup.org/onlinepubs/009696699/functions/read.html)
-```c
-ssize_t read(int fildes, void *buf, size_t nbyte);
-```
+  ```c
+  #include <unistd.h>
+  ssize_t read(int fildes, void *buf, size_t nbyte);
+  ```
 * The `read()` function shall attempt to read `nbyte` bytes from the file associated with the open file descriptor, `fildes`, into the buffer pointed to by `buf`
 * No data transfer shall occur past the current end-of-file
 * If the starting position is at or after the end-of-file, 0 shall be returned.
@@ -36,10 +37,14 @@ ssize_t read(int fildes, void *buf, size_t nbyte);
 * **A `read()` from a STREAMS file can read data in three different modes: _byte-stream mode_, _message-nondiscard mode_, and _message-discard mode_**
 * The default shall be **byte-stream mode** :revolving_hearts:. This can be changed using the `I_SRDOPT` `ioctl()` request, and can be tested with `I_GRDOPT ioctl()`.
 * **In byte-stream mode,` read()` shall retrieve data from the STREAM until as many bytes as were requested are transferred, or until there is no more data to be retrieved.**  :hibiscus::palm_tree::cherry_blossom:
+* **Byte-stream mode ignores message boundaries**
+
+
+
 ### Open questions
-* what are the differences between pipes and Unix sockets, and when/how should you choose one over the other?
+* **what are the differences between pipes and Unix sockets, and when/how should you choose one over the other?**
   - Pipes and FIFOs (also known as named pipes) provide a unidirectional interprocess communication channel.
   - A pipe has a read end and a write end. Data written to the write end of a pipe can be read from the read end of the pipe.
   - A socket is bidirectional and can be used by a lot of processes simultaneously. A process can accept many connections on the same socket and attend several clients simultaneously.
   - The kernel delivers a new file descriptor each time `connect` or `accept` is called on the socket. The packets will always go to the right process.
-  - On a FIFO, this would be impossible. For bidirectional comunication, you need two FIFOs, and you need a pair of FIFOs for each of your clients. There is no way of writing or reading in a selective way, because they are a much more primitive way to communicate
+  - On a FIFO, this would be impossible. For bidirectional communication, you need two FIFOs, and you need a pair of FIFOs for each of your clients. There is no way of writing or reading in a selective way, because they are a much more primitive way to communicate
