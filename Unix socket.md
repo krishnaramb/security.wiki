@@ -569,7 +569,7 @@ the socket pathname.**
 ### The Linux Abstract Socket Namespace
 * The so-called _abstract namespace_ is a Linux-specific feature that allows us to bind a
 UNIX domain socket to a name without that name being created in the file system
-* potential advantages:
+* **potential advantages:**
   - We don’t need to worry about possible collisions with existing names in the
 file system.
   - It is not necessary to unlink the socket pathname when we have finished using
@@ -577,10 +577,32 @@ the socket. The abstract name is automatically removed when the socket is closed
   - We don’t need to create a file-system pathname for the socket. This may be
 useful in a chroot environment, or if we don’t have write access to a file system
 * To create an abstract binding, we specify the first byte of the sun_path field as a null
-byte (\0).
+byte (`\0`).
 * This distinguishes abstract socket names from conventional UNIX
 domain socket pathnames, which consist of a string of one or more nonnull bytes
 terminated by a null byte.
-* The remaining bytes of the sun_path field then define the
+* The remaining bytes of the `sun_path` field then define the
 abstract name for the socket. These bytes are interpreted in their entirety, rather
 than as a null-terminated string.
+
+### Socket Design
+* Iterative and Concurrent Servers
+* **Iterative:** The server handles one client at a time, processing that client’s
+request(s) completely, before proceeding to the next client.
+* **Concurrent:** The server is designed to handle multiple clients simultaneously.
+* Iterative servers are usually suitable only when client requests can be handled
+quickly, since each client must wait until all of the preceding clients have been serviced.
+* **A typical scenario for employing an iterative server is where the client and
+server exchange a single request and response** :revolving_hearts::cherry_blossom:
+
+* Concurrent servers are suitable when a significant amount of processing time
+is required to handle each request, or where the client and server engage in an
+extended conversation, passing messages back and forth.
+* The traditional (and simplest) method of designing a concurrent server:
+**creating a new child process for each new client** :cupid:
+* Each server child performs all
+tasks necessary to service a single client and then terminates.
+* Since each of these processes can operate independently, multiple clients can be handled simultaneously.\
+* **The principal task of the main server process (the parent) is to create a
+new child process for each new client.** _(A variation on this approach is to create a new
+thread for each client_.)
