@@ -457,6 +457,24 @@ int main(int argc, char *argv[])
   }
 }
 ```
+
+* The server performs the following steps:
+  - Create a socket.
+  - Remove any existing file with the same pathname as that to which we want to
+bind the socket.
+  * Construct an address structure for the server’s socket, bind the socket to that
+  address, and mark the socket as a listening socket.
+  * Execute an infinite loop to handle incoming client requests. Each loop iteration
+  performs the following steps:
+    * Accept a connection, obtaining a new socket, cfd, for the connection.
+    *  Read all of the data from the connected socket and write it to standard output.
+    * Close the connected socket cfd.
+* The server must be terminated manually (e.g., by sending it a signal).
+
+
+
+
+
 * **A simple UNIX domain stream socket client**
 
 ```c
@@ -493,3 +511,11 @@ int main(int argc, char *argv[])
   exit(EXIT_SUCCESS); /* Closes our socket; server sees EOF */
 }
 ```
+* The client program performs the following steps:
+  * Create a socket.
+  * Construct the address structure for the server’s socket and connect to the
+  socket at that address.
+  * Execute a loop that copies its standard input to the socket connection. Upon
+  encountering end-of-file in its standard input, the client terminates, with the
+  result that its socket is closed and the server sees end-of-file when reading from
+  the socket on the other end of the connection.
