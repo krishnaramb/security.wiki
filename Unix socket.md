@@ -540,7 +540,14 @@ $ ./us_xfr_cl < a                       Client takes input from test file
 check that the server’s output matches the client’s input:
 ```sh
 $ kill %1                               Terminate server
-[1]+ Terminated ./us_xfr_sv >b          _Shell sees server’s termination_
+[1]+ Terminated ./us_xfr_sv >b          Shell sees server’s termination
 $ diff a b
 $
 ```
+* The `diff` command produces no output, indicating that the input and output files
+are identical.
+* Note that after the server terminates, the socket pathname continues to exist.
+This is why the server uses `remove()` to remove any existing instance of the socket
+pathname before calling `bind()`.
+* If we did not do this, then the `bind()` call would fail if a previous invocation
+of the server had already created this socket pathname.
