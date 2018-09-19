@@ -519,3 +519,15 @@ int main(int argc, char *argv[])
   encountering end-of-file in its standard input, the client terminates, with the
   result that its socket is closed and the server sees end-of-file when reading from
   the socket on the other end of the connection.
+
+### shell session log
+* We begin by running the server in the background:
+```sh
+$ ./us_xfr_sv > b &
+[1] 9866
+```
+
+```sh
+$ ls -lF /tmp/us_xfr        Examine socket file with ls
+srwxr-xr-x 1 mtk users 0 Jul 18 10:48 /tmp/us_xfr=
+```
