@@ -53,3 +53,132 @@ message is silently truncated to length bytes_.
 * For `sendto()`, the `dest_addr` and `addrlen` arguments specify the socket to which the
 datagram is to be sent. These arguments are employed in the same manner as the
 corresponding arguments to `connect()`.
+
+### Using connect() with Datagram Sockets
+* Even though datagram sockets are connectionless, **the `connect() `system call serves a
+purpose when applied to datagram sockets**.
+* **Calling `connect()` on a datagram socket
+causes the kernel to record a particular address as this socket’s peer** :hibiscus::cupid:
+
+### Datagram Sockets in the UNIX Domain
+* when we described datagram socket as unreliable, we are referring to the case where datagram transferred over a network.
+* **For UNIX domain sockets, datagram transmission is carried out within the kernel, and is reliable**- _All messages are delivered in order and unduplicated_.
+### Datagram socket program examples
+```c  
+//sockets/ud_ucase.h
+ //Header file used by ud_ucase_sv.c and ud_ucase_cl.c
+#include <sys/un.h>
+#include <sys/socket.h>
+#include <ctype.h>
+#include "tlpi_hdr.h"
+#define BUF_SIZE 10           /* Maximum size of messages exchanged
+                                between client to server */
+#define SV_SOCK_PATH "/tmp/ud_ucase"
+```
+
+```c
+//sockets/ud_ucase_sv.c
+#include "ud_ucase.h"
+int
+main(int argc, char *argv[])
+{
+  struct sockaddr_un svaddr, claddr;
+  int sfd, j;
+  ssize_t numBytes;
+  socklen_t len;
+  char buf[BUF_SIZE];
+
+  sfd = socket(AF_UNIX, SOCK_DGRAM, 0);           /* Create server socket */
+  if (sfd == -1)
+    errExit("socket");
+
+  /* Construct well-known address and bind server socket to it */
+
+  if (remove(SV_SOCK_PATH) == -1 && errno != ENOENT)
+    errExit("remove-%s", SV_SOCK_PATH);
+
+  memset(&svaddr, 0, sizeof(struct sockaddr_un));
+  svaddr.sun_family = AF_UNIX;
+  strncpy(svaddr.sun_path, SV_SOCK_PATH, sizeof(svaddr.sun_path) - 1);
+
+  if (bind(sfd, (struct sockaddr *) &svaddr, sizeof(struct sockaddr_un)) == -1)
+    errExit("bind");
+
+  /* Receive messages, convert to uppercase, and return to client */
+
+  for (;;) {
+    len = sizeof(struct sockaddr_un);
+    numBytes = recvfrom(sfd, buf, BUF_SIZE, 0,
+                        (struct sockaddr *) &claddr, &len);
+    if (numBytes == -1)
+      errExit("recvfrom");
+
+    printf("Server received %ld bytes from %s\n", (long) numBytes,
+            claddr.sun_path);
+
+    for (j = 0; j < numBytes; j++)
+      buf[j] = toupper((unsigned char) buf[j]);
+
+    if (sendto(sfd, buf, numBytes, 0, (struct sockaddr *) &claddr, len) !=
+                numBytes)
+      fatal("sendto");
+  }
+}
+```
+
+```c
+//sockets/ud_ucase_cl.c
+#include "ud_ucase.h"
+int
+main(int argc, char *argv[])
+{
+  struct sockaddr_un svaddr, claddr;
+  int sfd, j;
+  size_t msgLen;
+  ssize_t numBytes;
+  char resp[BUF_SIZE];
+
+  if (argc < 2 || strcmp(argv[1], "--help") == 0)
+    usageErr("%s msg...\n", argv[0]);
+
+  /* Create client socket; bind to unique pathname (based on PID) */
+
+  sfd = socket(AF_UNIX, SOCK_DGRAM, 0);
+
+  if (sfd == -1)
+    errExit("socket");
+
+  memset(&claddr, 0, sizeof(struct sockaddr_un));
+  claddr.sun_family = AF_UNIX;
+  snprintf(claddr.sun_path, sizeof(claddr.sun_path),
+            "/tmp/ud_ucase_cl.%ld", (long) getpid());
+
+  if (bind(sfd, (struct sockaddr *) &claddr, sizeof(struct sockaddr_un)) == -1)
+  errExit("bind");
+
+  /* Construct address of server */
+
+  memset(&svaddr, 0, sizeof(struct sockaddr_un));
+  svaddr.sun_family = AF_UNIX;
+  strncpy(svaddr.sun_path, SV_SOCK_PATH, sizeof(svaddr.sun_path) - 1);
+
+  /* Send messages to server; echo responses on stdout */
+
+  for (j = 1; j < argc; j++) {
+    msgLen = strlen(argv[j]);         /* May be longer than BUF_SIZE */
+
+    if (sendto(sfd, argv[j], msgLen, 0, (struct sockaddr *) &svaddr,
+                sizeof(struct sockaddr_un)) != msgLen)
+      fatal("sendto");
+
+    numBytes = recvfrom(sfd, resp, BUF_SIZE, 0, NULL, NULL);
+
+    if (numBytes == -1)
+      errExit("recvfrom");
+
+    printf("Response %d: %.*s\n", j, (int) numBytes, resp);
+  }
+  remove(claddr.sun_path); /* Remove client socket pathname */
+  exit(EXIT_SUCCESS);
+}
+```
