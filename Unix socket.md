@@ -551,3 +551,36 @@ This is why the server uses `remove()` to remove any existing instance of the so
 pathname before calling `bind()`.
 * If we did not do this, then the `bind()` call would fail if a previous invocation
 of the server had already created this socket pathname.
+
+
+### UNIX Domain Socket Permissions
+* _The ownership and permissions of the socket file determine which processes are
+able to communicate with that socket_
+* **To connect to a UNIX domain stream socket, write permission is required on
+the socket file** :punch:
+* **To send a datagram to a UNIX domain datagram socket, write permission is
+required on the socket file.** :punch:
+* **In addition, `execute` (search) permission is required on each of the directories in
+the socket pathname.**
+* **By default, a socket is created (by `bind()`) with all permissions granted to owner
+(user), group, and other**.
+* To change this, we can precede the call to `bind()` with a call to `umask()` to disable the permissions that we do not wish to grant
+
+### The Linux Abstract Socket Namespace
+* The so-called _abstract namespace_ is a Linux-specific feature that allows us to bind a
+UNIX domain socket to a name without that name being created in the file system
+* potential advantages:
+  - We don’t need to worry about possible collisions with existing names in the
+file system.
+  - It is not necessary to unlink the socket pathname when we have finished using
+the socket. The abstract name is automatically removed when the socket is closed.
+  - We don’t need to create a file-system pathname for the socket. This may be
+useful in a chroot environment, or if we don’t have write access to a file system
+* To create an abstract binding, we specify the first byte of the sun_path field as a null
+byte (\0).
+* This distinguishes abstract socket names from conventional UNIX
+domain socket pathnames, which consist of a string of one or more nonnull bytes
+terminated by a null byte.
+* The remaining bytes of the sun_path field then define the
+abstract name for the socket. These bytes are interpreted in their entirety, rather
+than as a null-terminated string.
