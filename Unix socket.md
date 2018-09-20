@@ -15,6 +15,10 @@
 [14. I/O on Stream Sockets](#io-on-stream-sockets)  
 [15. Connection Termination: _close()_](#connection-termination-close)  
 [16. UNIX Domain Socket Addresses: _struct sockaddr_un_](#unix-domain-socket-addresses-struct-sockaddr_un)  
+[17. Stream Sockets in the UNIX Domain](#stream-sockets-in-the-unix-domain)  
+[18. UNIX Domain Socket Permissions](#unix-domain-socket-permissions)  
+[19. The Linux Abstract Socket Namespace](#the-linux-abstract-socket-namespace)
+[20. Socket Design](#socket-design)  
 
 
 
