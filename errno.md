@@ -39,7 +39,9 @@ if (close(fd) == -1) {
 that identifies the specific error.
 * Including the `<errno.h> `header file provides a declaration
 of `errno`, as well as a set of constants for the various error numbers.
-
+```c
+extern int errno;
+```
 * simple example of the use of `errno` to diagnose a system call error:
 ```c
 cnt = read(fd, buf, numbytes);
@@ -78,3 +80,28 @@ if (fd == -1) {
   exit(EXIT_FAILURE);
 }
 ```
+* `perror()` function prints to `stderr` (standard error) the string representation of the current
+error described by `errno`, prefixed by the string pointed at by `str`, followed by a colon.
+* **The name of the function that failed should be included in the string**
+
+* The C library also provides `strerror()` and `strerror_r()` prototyped as:
+```c
+#include <string.h>
+char * strerror (int errnum);
+```
+
+```c
+#include <string.h>
+int strerror_r (int errnum, char *buf, size_t len);
+```
+
+* The `strerror()`  function returns a pointer to a string describing the error given by
+`errnum`. _The string may not be modified by the application but can be modified by
+subsequent `perror()` and `strerror()` calls_. **Thus, it is not thread-safe**:cherry_blossom::four_leaf_clover:
+
+* **The `strerror_r()` function is thread-safe**. It fills the buffer of length `len` pointed at by
+`buf`. A call to `strerror_r() `returns 0 on success, and −1 on failure. Humorously, it sets
+errno on error.
+
+* In single-threaded programs, `errno` is a global variable.
+* **In multithreaded programs, however, `errno` is stored per-thread, and is thus threadsafe**
