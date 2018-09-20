@@ -375,17 +375,17 @@ bound to only one socket.**
 should) be removed using `unlink()` (or `remove()`).
 * In most of our example programs, we bind UNIX domain sockets to pathnames in
 the `/tmp` directory, because this directory is normally present and writable on every
-system. Be aware, however, that this is generally not a good
-design technique.
-* creating files in publicly writable directories such as `/tmp` can lead to various security vulnerabilities.
+system. **Be aware, however, that this is generally not a good
+design technique.**
+* creating files in publicly writable directories such as `/tmp` **can lead to various security vulnerabilities**
 * For example, by creating a pathname in `/tmp` with the same name as that used by the application
 socket, we can create a simple **denial-of-service attack**.
 * **Real-world applications should `bind()` UNIX domain sockets to absolute pathnames in suitably secured
 directories.** :hibiscus::cupid::four_leaf_clover:
 
 ### Stream Sockets in the UNIX Domain
-* We now present a simple client-server application that uses stream sockets in the
-UNIX domain.
+* We now present a simple **client-server application that uses stream sockets in the
+UNIX domain**.
 * The client program  connects to the server, and uses
 the connection to transfer data from its standard input to the server.
 * The server program accepts client connections, and transfers all data sent on the
