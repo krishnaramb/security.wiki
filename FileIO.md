@@ -1,5 +1,5 @@
 ### File I/O
-* Before a file can be read from or written to, it must be opened
+* **Before a file can be read from or written to, it must be opened** :punch::punch:
 * **The kernel maintains a per-process list of open files, called the _file table_**
 * **This table is indexed via nonnegative integers known as file descriptors (often abbreviated _fds_)** :revolving_hearts::cupid::cherry_blossom:
 * **Each entry in the list contains information about an open file, including a pointer to an in-memory copy of the file’s backing inode and associated metadata, such as the file position and access modes**
