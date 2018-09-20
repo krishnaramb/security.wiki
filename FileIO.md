@@ -65,3 +65,26 @@ open that file ORDONLY but not OWRONLY or O_RDWR** :cherry_blossom:
 ### Owners of New Files
 * Determining which user owns a new file is straightforward: **the uid of the file’s owner
 is the effective uid of the process creating the file**.
+
+
+### Reading via read()
+```c
+#include <unistd.h>
+ssize_t read (int fd, void *buf, size_t len);
+```
+* Consider the following naïve implementation
+```c
+unsigned long word;
+ssize_t nr;
+
+/* read a couple bytes into 'word' from 'fd' */
+nr = read (fd, &word, sizeof (unsigned long));
+
+if (nr == −1)
+  /* error */
+```
+
+> _There are two problems with this naïve implementation: the call might return without
+reading all `len` bytes, and it could produce certain actionable errors that this code does
+not check for and handle. Code such as this, unfortunately, is very common. **Let’s see
+how to improve it**_.
