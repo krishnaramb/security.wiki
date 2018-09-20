@@ -29,3 +29,39 @@ is accessible via a file descriptor
 * **The list of open files and their access modes, current file positions, and other metadata are the same, _but a
 change in one process—say, the child closing a file—does not affect the other process’s
 file table_** :rose::herb:
+
+
+### Opening Files
+* The most basic method of accessing a file is via the `read() `and `write() `system calls
+* **Before a file can be accessed, however, it must be opened via an `open()` or `creat()` call.**
+* _Once done using the file, it should be closed using the system call `close()`_
+
+
+### The open() System Call
+```c
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+int open (const char *name, int flags);
+int open (const char *name, int flags, mode_t mode);
+```
+* The `open()` system call maps the file given by the pathname name to a _file descriptor_,
+which it returns on success.
+* The file position is to the start of the file (zero) and the file
+is opened for access according to the _flags_ given by `flags`
+* The flags argument is the **bitwise-OR** of one or more flags. It must contain an access
+mode, which is one of `O_RDONLY`, `O_WRONLY`, or `O_RDWR`.
+```c
+//opens /home/kidd/madagascar for reading
+int fd;
+fd = open ("/home/kidd/madagascar", O_RDONLY);
+if (fd == −1)
+  /* error */
+```
+* **The process issuing the `open()` system call must have sufficient permissions to obtain the access requested** :punch::punch:
+* **For example, if a file is read-only to a given user, then a process owned by that user can
+open that file ORDONLY but not OWRONLY or O_RDWR** :cherry_blossom:
+
+### Owners of New Files
+* Determining which user owns a new file is straightforward: **the uid of the file’s owner
+is the effective uid of the process creating the file**.
