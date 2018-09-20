@@ -23,7 +23,7 @@ descriptors and even pipe the output of one program into the input of another_
 * File descriptors can reference more than just regular files
 * Indeed, file descriptors are
 used for accessing device files and pipes, directories and futexes, FIFOs and sockets—
-_following the everything-is-a-file philosophy_, just about anything you can read or write
+**_following the everything-is-a-file philosophy_**, just about anything you can read or write
 is accessible via a file descriptor
 * **By default, a child process receives a copy of its parent’s file table** :boom::fire::punch:
 * **The list of open files and their access modes, current file positions, and other metadata are the same, _but a
