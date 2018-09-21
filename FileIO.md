@@ -88,3 +88,31 @@ if (nr == −1)
 reading all `len` bytes, and it could produce certain actionable errors that this code does
 not check for and handle. Code such as this, unfortunately, is very common. **Let’s see
 how to improve it**_.
+
+### Reading All the Bytes
+* **How can we ensure we are reading all bytes?**
+* If you want to handle all errors and actually read all `len` bytes (at least up to an `EOF`), _we need a loop, and a handful of conditional statements_
+```c
+ssize_t ret;
+
+while (len != 0 && (ret = read (fd, buf, len)) != 0) {
+  if (ret == −1) {
+    if (errno == EINTR)
+      continue;
+
+    perror ("read");
+    break;
+  }
+
+  len -= ret;
+  buf += ret;
+}
+```
+>This snippet handles all five conditions. The loop reads `len` bytes from the current file
+position of `fd` into `buf`, which of course must be at least `len` bytes in length. It continues
+reading until it reads all `len` bytes, or until EOF is reached. If more than zero, but less
+than `len` bytes are read, `len` is reduced by the amount read, `buf` is increased by the
+amount read, and the call is reissued. If the call returns −1, and `errno` equals EINTR, the
+call is reissued without updating the parameters. If the call returns −1, and `errno` is set
+to anything else, `perror()` is called to print a description to standard error and the loop
+terminates.
