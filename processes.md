@@ -1,0 +1,106 @@
+### Processes and Programs
+* A process is an **instance of an executing program**
+* A program is a file containing a range of information that describes **how to construct
+a process at run time**. This information includes the following:
+  - _Binary format identification:_ Each program file includes metainformation describing
+the **format of the executable file**. This enables the kernel to interpret the
+remaining information in the file. Historically a.out format was famous but nowadays ELF(Executable
+and Linking Format) is famous.
+
+  - _Machine-language instructions_: These encode the algorithm of the program
+  - Program entry-point address:
+  - Data:
+  - _Symbol and relocation tables:_ These describe the locations and names of functions
+and variables within the program. These tables are used for a variety of purposes,
+including debugging and run-time symbol resolution (dynamic linking).
+  - _Shared-library and dynamic-linking information:_ The program file includes fields
+listing the shared libraries that the program needs to use at run time and the
+pathname of the dynamic linker that should be used to load these libraries
+
+* One program may be used to construct many processes, or, put conversely, many
+processes may be running the same program
+* now recasting the definition of a process: **a process is an abstract entity, defined by the kernel, to which system
+resources are allocated in order to execute a program**
+* From the kernel’s point of view, a process consists of **user-space memory** containing
+program code and variables used by that code, and a range of **kernel data
+structures** that maintain information about the **state of the process**
+* The information
+recorded in the **kernel data structures** includes various identifier numbers
+(**IDs**) associated with the process, **virtual memory tables**, **the table of open file
+descriptors**, information relating to **signal delivery and handling**, process **resource
+usages and limits**, the **current working directory**, and a host of other information
+
+
+### Process ID and Parent Process ID
+* Each process has a process ID (**PID**), **a positive integer that uniquely identifies the
+process on the system**
+* The `getpid()` system call returns the process ID of the calling process
+```c
+#include <unistd.h>
+pid_t getpid(void);
+//Always successfully returns process ID of caller
+```
+* The `pid_t` data type used for the return value of `getpid()` :fire:is an **integer type** for the purpose of storing process IDs
+* `init` has the pid of `1`
+* Each process has a parent—the process that created it.
+*  A process can find out the process ID of its parent using the `getppid()` :fire: system call
+```c
+#include <unistd.h>
+pid_t getppid(void);
+//Always successfully returns process ID of parent of caller
+```
+* The parent of each process has its own
+parent, and so on, going all the way back to process `1`, `init`, **the ancestor of all processes**
+* This **“family tree”** can be viewed using the **`pstree(1)` command**
+* If a child process becomes orphaned because its “birth” parent terminates,
+then the child is adopted by the `init` process, and subsequent calls to `getppid()` in the
+child return `1`
+
+
+
+### Creating a New Process: fork()
+* The fork() system call allows one process, the parent, to create a new process,
+the child.
+* This is done by making the new child process an (almost) exact duplicate
+of the parent: the child obtains copies of the parent’s stack, data, heap,
+and text segments
+
+```c
+#include <unistd.h>
+pid_t fork(void);
+/*In parent: returns process ID of child on success, or –1 on error;
+in successfully created child: always returns 0*/
+```
+* **The key point to understanding `fork()` is to realize that after it has completed its
+work, two processes exist, and, in each process, execution continues from the point
+where `fork()` returns** :revolving_hearts:
+* The child’s stack, data, and heap segments
+are initially exact duplicates of the corresponding parts the parent’s memory
+* After the `fork()`, each process can modify the variables in its stack, data, and heap
+segments without affecting the other process.:rose:
+* Within the code of a program, **we can distinguish the two processes via the
+value returned from `fork()`** :punch::punch:
+* **For the parent, `fork()` returns the process ID of the
+newly created child.** :rose::rose: This is useful because the parent may create, and thus need to
+track, several children (via `wait()` or one of its relatives)
+* **For the child, `fork()` returns `0`** :cherry_blossom::four_leaf_clover::hibiscus:
+* _If necessary, the child can obtain its own process ID using `getpid()`, and the process
+ID of its parent using `getppid()`_
+* **If a new process can’t be created, `fork()` returns `–1`**
+
+* The following idiom is sometimes employed when calling `fork()`: :thumbsup::thumbsup:
+```c
+pid_t childPid;     /* Used in parent after successful fork()
+                       to record PID of child */
+
+switch (childPid = fork()) {
+  case -1:                              /* fork() failed */
+    /* Handle error */
+
+  case 0:                               /* Child of successful fork() comes here */
+    /* Perform actions specific to child */
+
+  default:                              /* Parent comes here after successful fork() */
+    /* Perform actions specific to parent */
+}
+```
