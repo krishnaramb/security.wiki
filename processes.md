@@ -78,8 +78,8 @@ where `fork()` returns** :revolving_hearts:
 are initially exact duplicates of the corresponding parts the parent’s memory
 * After the `fork()`, each process can modify the variables in its stack, data, and heap
 segments without affecting the other process.:rose:
-* Within the code of a program, **we can distinguish the two processes via the
-value returned from `fork()`** :punch::punch:
+* Within the code of a program, :punch:**we can distinguish the two processes via the
+value returned from `fork()`** :punch:
 * **For the parent, `fork()` returns the process ID of the
 newly created child.** :rose::rose: This is useful because the parent may create, and thus need to
 track, several children (via `wait()` or one of its relatives)
@@ -88,19 +88,19 @@ track, several children (via `wait()` or one of its relatives)
 ID of its parent using `getppid()`_
 * **If a new process can’t be created, `fork()` returns `–1`**
 
-* The following idiom is sometimes employed when calling `fork()`: :thumbsup::thumbsup:
+* The following **idiom** :rose: is sometimes employed **when calling `fork()`**: :thumbsup::thumbsup:
 ```c
 pid_t childPid;     /* Used in parent after successful fork()
                        to record PID of child */
 
 switch (childPid = fork()) {
-  case -1:                              /* fork() failed */
+  case -1:                 /* fork() failed */
     /* Handle error */
 
-  case 0:                               /* Child of successful fork() comes here */
+  case 0:                  /* Child of successful fork() comes here */
     /* Perform actions specific to child */
 
-  default:                              /* Parent comes here after successful fork() */
+  default:                 /* Parent comes here after successful fork() */
     /* Perform actions specific to parent */
 }
 ```
