@@ -138,6 +138,7 @@ main(int argc, char *argv[])
 
   printf("PID=%ld %s idata=%d istack=%d\n", (long) getpid(),
         (childPid == 0) ? "(child) " : "(parent)", idata, istack);
+        
   exit(EXIT_SUCCESS);
 }
 
