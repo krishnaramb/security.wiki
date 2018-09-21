@@ -111,7 +111,9 @@ processes is next scheduled to use the CPU** :boom:
 //procexec/t_fork.c
 
 #include "tlpi_hdr.h"
+
 static int idata = 111; /* Allocated in data segment */
+
 int
 main(int argc, char *argv[])
 {
