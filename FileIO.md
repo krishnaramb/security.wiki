@@ -60,7 +60,7 @@ if (fd == −1)
 ```
 * **The process issuing the `open()` system call must have sufficient permissions to obtain the access requested** :punch::punch:
 * **For example, if a file is read-only to a given user, then a process owned by that user can
-open that file ORDONLY but not OWRONLY or O_RDWR** :cherry_blossom:
+open that file in `O_RDONLY` but not in `O_WRONLY` or `O_RDWR`** :cherry_blossom:
 
 ### Owners of New Files
 * Determining which user owns a new file is straightforward: **the uid of the file’s owner
