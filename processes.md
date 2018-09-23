@@ -107,19 +107,7 @@ switch (childPid = fork()) {
 * **It is important to realize that after a `fork()`, it is indeterminate which of the two
 processes is next scheduled to use the CPU** :boom:
 
-* The following program creates a child that
-modifies the copies of global and automatic variables that it inherits during the
-during the `fork()`.
-* The use of `sleep()` (_in the code executed by the parent_) in this program permits
-the child to be scheduled for the CPU before the parent, so that the child can complete
-its work and terminate before the parent continues execution.
 
-* When we run the program in Listing 24-1, we see the following output:
-```
-$ ./t_fork
-PID=28557 (child) idata=333 istack=666
-PID=28556 (parent) idata=111 istack=222
-```
 ```c
 //procexec/t_fork.c
 
@@ -156,3 +144,41 @@ main(int argc, char *argv[])
 }
 
 ```
+* The above program creates a child that
+modifies the copies of global and automatic variables that it inherits during the
+during the `fork()`.
+* The use of `sleep()` (_in the code executed by the parent_) in this program permits
+the child to be scheduled for the CPU before the parent, so that the child can complete
+its work and terminate before the parent continues execution.
+
+* When we run the program in Listing 24-1, we see the following output:
+```
+$ ./t_fork
+PID=28557 (child) idata=333 istack=666
+PID=28556 (parent) idata=111 istack=222
+```
+
+### File Sharing Between Parent and Child
+* When a `fork()` is performed, _the child receives duplicates of all of the **parent’s file
+descriptors**_ :rose:
+* These duplicates are made in the manner of `dup()`, which means that
+**corresponding descriptors in the parent and the child refer to the same open file
+description**:thumbsup:
+* _Open file description contains the current file offset (as modified by `read()`, `write()`, and `lseek()`) and the open file status flags (set by `open()` and changed by the `fcntl()` `F_SETFL` operation)_
+* **If the child updates the file offset, this change is visible through the corresponding
+descriptor in the parent** :rose::revolving_hearts:
+
+* Sharing of open file attributes between the parent and child processes is frequently
+useful.
+* For example, if the parent and child are both writing to a file, **sharing the
+file offset ensures that the two processes don’t overwrite each other’s output** :rose:
+* **It does not, however, prevent the output of the two processes from being randomly
+intermingled** :fire::rose::fire:
+* If this is not desired, then some form of **process synchronization is
+required**:heartpulse::heartpulse::sparkling_heart:
+* For example, **the parent can use the `wait()` system call to pause until the
+child has exited** :rose::rose:
+* _This is what the shell does, so that it prints its prompt only after
+the child process executing a command has terminated (unless the user explicitly
+runs the command in the background by placing an ampersand character at the
+end of the command)_
