@@ -201,3 +201,18 @@ waits for the signal**:hibiscus:
 * It is even possible for both parent and child to signal each other multiple times in
 order to coordinate their actions, although, _in practice, such coordination is more
 likely to be done using **semaphores**, **file locks**, or **message passing**_.
+
+### Signals
+* _Signals_ are a mechanism for **one-way asynchronous notifications** :rose:
+* signal may be sent from the **kernel to a process**, from a **process to another process**, or from a **process to
+itself** :revolving_hearts:
+* Signals typically **alert a process to some event**, such as a segmentation fault or the
+user pressing `Ctrl-C`.
+* **Signals interrupt an executing process**, causing it to **stop whatever it is doing** and immediately
+**perform a predetermined action** :rose::cherry_blossom::hibiscus:
+* With the exception of `**SIGKILL**` (_which always
+terminates the process_), and **`SIGSTOP`** (_which always stops the process_), **processes
+may control what happens when they receive a signal** :rose::four_leaf_clover::herb:
+* _They can accept the_ **default action**, which may be to _**terminate the process**_, _**terminate and coredump the process**_, _**stop the process**_, or _**do nothing**_, depending on the signal.
+* Alternatively, _**processes can elect to explicitly ignore or handle signals**_
+* _**Ignored signals** are silently dropped_. _Handled signals cause the **execution of a user-supplied signal handler function**_.
