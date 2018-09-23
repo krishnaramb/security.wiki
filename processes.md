@@ -41,8 +41,8 @@ pid_t getpid(void);
 //Always successfully returns process ID of caller
 ```
 * The `pid_t` data type used for the return value of `getpid()` :fire:is an **integer type** for the purpose of storing process IDs
-* `init` has the pid of `1`
-* Each process has a parent—the process that created it.
+* `init` has the pid of `1`:rose:
+* Each process has a **parent**—the process that created it.
 *  A process can find out the process ID of its parent using the `getppid()` :fire: system call
 ```c
 #include <unistd.h>
@@ -74,10 +74,10 @@ in successfully created child: always returns 0*/
 * **The key point to understanding `fork()` is to realize that after it has completed its
 work, two processes exist, and, in each process, execution continues from the point
 where `fork()` returns** :revolving_hearts:
-* The child’s stack, data, and heap segments
-are initially exact duplicates of the corresponding parts the parent’s memory
-* After the `fork()`, each process can modify the variables in its stack, data, and heap
-segments without affecting the other process.:rose:
+* The child’s :rose: **stack, data, and heap segments
+are initially exact duplicates**:revolving_hearts: of the corresponding parts the parent’s memory
+* After the `fork()`, :rose:**each process can modify the variables in its stack, data, and heap
+segments without affecting the other process**.:rose:
 * Within the code of a program, :punch:**we can distinguish the two processes via the
 value returned from `fork()`** :punch:
 * **For the parent, `fork()` returns the process ID of the
@@ -107,6 +107,19 @@ switch (childPid = fork()) {
 * **It is important to realize that after a `fork()`, it is indeterminate which of the two
 processes is next scheduled to use the CPU** :boom:
 
+* The following program creates a child that
+modifies the copies of global and automatic variables that it inherits during the
+during the `fork()`.
+* The use of `sleep()` (_in the code executed by the parent_) in this program permits
+the child to be scheduled for the CPU before the parent, so that the child can complete
+its work and terminate before the parent continues execution.
+
+* When we run the program in Listing 24-1, we see the following output:
+```
+$ ./t_fork
+PID=28557 (child) idata=333 istack=666
+PID=28556 (parent) idata=111 istack=222
+```
 ```c
 //procexec/t_fork.c
 
