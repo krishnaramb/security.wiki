@@ -59,7 +59,7 @@ child return `1`
 
 
 ### Creating a New Process: fork()
-* The fork() system call allows one process, the parent, to create a new process,
+* The `fork()` system call allows one process, the parent, to create a new process,
 the child.
 * This is done by making the new child process an (almost) exact duplicate
 of the parent: the child obtains copies of the parent’s stack, data, heap,
@@ -138,7 +138,7 @@ main(int argc, char *argv[])
 
   printf("PID=%ld %s idata=%d istack=%d\n", (long) getpid(),
         (childPid == 0) ? "(child) " : "(parent)", idata, istack);
-        
+
   exit(EXIT_SUCCESS);
 }
 
