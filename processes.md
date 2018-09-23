@@ -192,3 +192,12 @@ child has exited** :rose::rose:
 the child process executing a command has terminated (unless the user explicitly
 runs the command in the background by placing an ampersand character at the
 end of the command)_
+
+### Avoiding Race Conditions by Synchronizing with Signals
+* After a `fork()`, _if either process needs to wait for the other to complete an action_,:rose:
+**then the active process can send a signal after completing the action**:cherry_blossom:; **the other process
+waits for the signal**:hibiscus:
+* The signal-related calls in the parent and child can be swapped if the child must wait on the parent
+* It is even possible for both parent and child to signal each other multiple times in
+order to coordinate their actions, although, _in practice, such coordination is more
+likely to be done using **semaphores**, **file locks**, or **message passing**_.
