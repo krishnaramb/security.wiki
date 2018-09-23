@@ -57,6 +57,16 @@ then the child is adopted by the `init` process, and subsequent calls to `getppi
 child return `1`
 
 
+* The `exit(status)` library function **terminates a process**:rose:, making all resources
+_(memory, open file descriptors, and so on_) used by the process available for
+subsequent reallocation by the kernel. _The status argument is an integer that
+determines the termination status for the process_:revolving_hearts: **Using the `wait()` system call,
+the parent can retrieve this status** :punch::punch:
+
+* The `wait(&status)` system call _has two purposes_. First, _if a child of this process
+has not yet terminated by calling `exit()`_, _then `wait()` suspends execution of the
+process until one of its children has terminated_. Second, the _termination status
+of the child is returned in the status argument of `wait()`_.
 
 ### Creating a New Process: fork()
 * The `fork()` system call allows one process, the parent, to create a new process,
