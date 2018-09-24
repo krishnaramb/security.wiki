@@ -208,8 +208,8 @@ likely to be done using **semaphores**, **file locks**, or **message passing**_.
 itself** :revolving_hearts:
 * Signals typically **alert a process to some event**, such as a segmentation fault or the
 user pressing `Ctrl-C`.
-* A signal is a notification to a process that an event has occurred.
-* Signals are sometimes described as software interrupts
+* A signal is **a notification to a process that an event has occurred**
+* Signals are sometimes described as **software interrupts**
 * Signals are analogous to hardware interrupts in that they interrupt the normal flow of execution of a program; in most cases, it is not possible to predict exactly when a signal will arrive
 * One process can (_if it has suitable permissions_) send a signal to another process.
 In this use, signals can be employed as a **synchronization technique**, or even as a
