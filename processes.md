@@ -208,6 +208,12 @@ likely to be done using **semaphores**, **file locks**, or **message passing**_.
 itself** :revolving_hearts:
 * Signals typically **alert a process to some event**, such as a segmentation fault or the
 user pressing `Ctrl-C`.
+* A signal is a notification to a process that an event has occurred.
+* Signals are sometimes described as software interrupts
+* Signals are analogous to hardware interrupts in that they interrupt the normal flow of execution of a program; in most cases, it is not possible to predict exactly when a signal will arrive
+* One process can (_if it has suitable permissions_) send a signal to another process.
+In this use, signals can be employed as a **synchronization technique**, or even as a
+**primitive form of interprocess communication (_IPC_)**.
 * **Signals interrupt an executing process**, causing it to **stop whatever it is doing** and immediately
 **perform a predetermined action** :rose::cherry_blossom::hibiscus:
 * With the exception of `**SIGKILL**` (_which always
@@ -215,4 +221,6 @@ terminates the process_), and **`SIGSTOP`** (_which always stops the process_), 
 may control what happens when they receive a signal** :rose::four_leaf_clover::herb:
 * _They can accept the_ **default action**, which may be to _**terminate the process**_, _**terminate and coredump the process**_, _**stop the process**_, or _**do nothing**_, depending on the signal.
 * Alternatively, _**processes can elect to explicitly ignore or handle signals**_
-* _**Ignored signals** are silently dropped_. _Handled signals cause the **execution of a user-supplied signal handler function**_.
+* _**Ignored signals** are silently dropped_. _Handled signals cause the **execution of a user-supplied signal handler function**_. The program jumps to
+this function as soon as the signal is received. When the signal handler returns, the
+control of the program resumes at the previously interrupted instruction
