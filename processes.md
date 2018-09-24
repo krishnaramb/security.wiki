@@ -283,7 +283,7 @@ signal, we say that the signal has been _handled_ or, synonymously, _caught_.
 * The `signal()` system call, which is described in this section, was the original
 API for setting the disposition of a signal, and it provides a simpler interface
 than `sigaction()`.
-* There are** variations in the behavior of `signal()`
+* There are **variations in the behavior of `signal()`
 across UNIX implementations** (Section 22.7), _**which mean that it should never be
 used for establishing signal handlers in portable programs**_
 * **Because of these portability issues, `sigaction()` is the (strongly) preferred**:punch::punch:
