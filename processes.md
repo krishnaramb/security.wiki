@@ -326,3 +326,19 @@ if (oldHandler == SIG_ERR)
 if (signal(SIGINT, oldHandler) == SIG_ERR)
   errExit("signal");
 ```
+* **It is not possible to use `signal()` to retrieve the current disposition of a signal
+without at the same time changing that disposition. To do that, we must use
+`sigaction()`** :punch::punch:
+* A successful call to `signal() `returns the previous disposition of the signal, which
+may be the address of a previously installed handler function, or one of the constants
+`SIG_DFL` or `SIG_IGN`. On error, `signal()` returns the value `SIG_ERR`.
+
+### Introduction to Signal Handlers
+
+*  A _signal handler_ (also called a _signal catcher_) is a function that is called when a specified
+signal is delivered to a process
+* Invocation of a  **signal handler may interrupt the main program flow** at any
+time; _the kernel calls the handler on the process’s behalf, and when the handler
+returns, execution of the program resumes at the point where the handler interrupted
+it._
+![pointer](images/signal_handler.PNG)
