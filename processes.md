@@ -216,7 +216,7 @@ In this use, signals can be employed as a **synchronization technique**, or even
 **primitive form of interprocess communication (_IPC_)**.
 * **Signals interrupt an executing process**, causing it to **stop whatever it is doing** and immediately
 **perform a predetermined action** :rose::cherry_blossom::hibiscus:
-* With the exception of `**SIGKILL**` (_which always
+* With the exception of **`SIGKILL`** (_which always
 terminates the process_), and **`SIGSTOP`** (_which always stops the process_), **processes
 may control what happens when they receive a signal** :rose::four_leaf_clover::herb:
 * _They can accept the_ **default action**, which may be to _**terminate the process**_, _**terminate and coredump the process**_, _**stop the process**_, or _**do nothing**_, depending on the signal.
