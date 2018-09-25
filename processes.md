@@ -354,7 +354,7 @@ returns, execution of the program resumes at the point where the handler interru
 it._
 ![pointer](images/signal_handler.PNG)
 
-* Installing a signal handler
+* **Installing a signal handler**
 ```c
 //signals/ouch.c
 #include <signal.h>
