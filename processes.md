@@ -299,9 +299,9 @@ void ( *signal(int sig, void (*handler)(int)) ) (int);
   - `handler` is a pointer to a function(takes `int` as argument) returning  `void`
   - `signal` is a function(takes two arguments) returning pointer to function(takes `int` argument) returning `void`
 
-[x] Function name itself is the address of function(refer R&K notes). So you don't need to use `&` before function name to get its address while passing to a function which  expect a pointer to a function.  
+-[x] Function name itself is the address of function(refer R&K notes). So you don't need to use `&` before function name to get its address while passing to a function which  expect a pointer to a function.  
 
-[x] How should we call a function if a pointer to that function is only given?    
+-[x] How should we call a function if a pointer to that function is only given?    
 The answer is, we should deference the function pointer variable with `*` and call the function as,
 `int s = (*funcPointer)(argument list)`
 
