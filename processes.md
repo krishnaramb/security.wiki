@@ -299,9 +299,16 @@ void ( *signal(int sig, void (*handler)(int)) ) (int);
   - `handler` is a pointer to a function(takes `int` as argument) returning  `void`
   - `signal` is a function(takes two arguments) returning pointer to function(takes `int` argument) returning `void`
 
-> function name itself is the address of function. So you don't need to do & before function name to get its address while passing to a function which
-expect a pointer to a function.
-> inside the function, whose one of the argument is pointer to a function, when calling the function you need to do (*funcPointer)(argument list)
+> Function name itself is the address of function(refer R&K notes). So you don't need to use `&` before function name to get its address while passing to a function which  expect a pointer to a function.  
+
+How should we call a function if a pointer to that function is only given?    
+The answer is, we should deference the function pointer variable with `*` and call the function as,
+`int s = (*funcPointer)(argument list)`
+  
+
+
+
+
 
 * **Thus, a signal handler has the following general form:** :rose::cherry_blossom::revolving_hearts::herb:
 ```c
