@@ -394,3 +394,49 @@ Ouch!
 Type Control-\ (the terminal quit character)
 Quit (core dumped)
 ```
+* When the kernel invokes a signal handler, it passes the number of the signal that
+caused the invocation as an integer argument to the handler. (This is the sig argument
+in the handler).
+* If a signal handler catches only one type of signal,
+then this argument is of little use. We can, however, establish the same handler to
+catch different types of signals and use this argument to determine which signal
+caused the handler to be invoked.
+
+```c
+//signals/intquit.c
+//Establishing the same handler for two different signals
+#include <signal.h>
+#include "tlpi_hdr.h"
+
+static void
+sigHandler(int sig)
+{
+  static int count = 0;
+
+  /* UNSAFE: This handler uses non-async-signal-safe functions
+    (printf(), exit(); see Section 21.1.2) */
+
+  if (sig == SIGINT) {
+    count++;
+    printf("Caught SIGINT (%d)\n", count);
+    return; /* Resume execution at point of interruption */
+  }
+
+  /* Must be SIGQUIT - print a message and terminate the process */
+
+  printf("Caught SIGQUIT - that's all folks!\n");
+  exit(EXIT_SUCCESS);
+}
+int
+main(int argc, char *argv[])
+{
+  /* Establish same handler for SIGINT and SIGQUIT */
+
+  if (signal(SIGINT, sigHandler) == SIG_ERR)
+    errExit("signal");
+  if (signal(SIGQUIT, sigHandler) == SIG_ERR)
+    errExit("signal");
+  for (;;)                /* Loop forever, waiting for signals */
+    pause();              /* Block until a signal is caught */
+}
+```
