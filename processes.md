@@ -295,9 +295,10 @@ void ( *signal(int sig, void (*handler)(int)) ) (int);
 
 //Returns previous signal disposition on success, or SIG_ERR on error
 ```
-* **Using _Right-Left_ rule: we can decode handler as below:**
-  - `handler` is a pointer to a function taking `int` as argument and returning `void`
-  - `signal` is a funtion taking two arguments returning pointer to function taking `int` as argument and returning `void`
+* **Using _Right-Left_ rule: we can decode handler as below:** :sparkling_heart::revolving_hearts:
+  - `handler` is a pointer to a function(takes `int` as argument) returning  `void`
+  - `signal` is a function(takes two arguments) returning pointer to function(takes `int` argument) returning `void`
+
 
 * **Thus, a signal handler has the following general form:** :rose::cherry_blossom::revolving_hearts::herb:
 ```c
