@@ -347,7 +347,7 @@ may be the address of a previously installed handler function, or one of the con
 ### Introduction to Signal Handlers
 
 *  A **_signal handler_** (also called a **_signal catcher_**) is a function that **is called when a specified
-signal is delivered to a process**:heartpulse:
+signal:punch: is delivered to a process**:heartpulse:
 * Invocation of a  **signal handler may interrupt the main program flow** at any
 time; _the kernel calls the handler on the process’s behalf, and when the handler
 returns, execution of the program resumes at the point where the handler interrupted
