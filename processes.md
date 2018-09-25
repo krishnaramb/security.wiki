@@ -274,7 +274,7 @@ the user is once more presented with the shell prompt.
 
 * Notifying the kernel that a
 handler function should be invoked is usually referred to as **_installing_ or _establishing_
-a signal handler**. When a signal handler is invoked in response to the delivery of a
+a signal handler**:cupid::revolving_hearts:. When a signal handler is invoked in response to the delivery of a
 signal, we say that the signal has been _handled_ or, synonymously, _caught_.
 
 ### Changing Signal Dispositions: `signal()`
