@@ -394,13 +394,15 @@ Ouch!
 Type Control-\ (the terminal quit character)
 Quit (core dumped)
 ```
-* When the kernel invokes a signal handler, it passes the number of the signal that
-caused the invocation as an integer argument to the handler. (This is the sig argument
+* **When the kernel invokes a signal handler, it passes the number of the signal that
+caused the invocation as an integer argument to the handler**. (This is the `sig` argument
 in the handler).
 * If a signal handler catches only one type of signal,
-then this argument is of little use. We can, however, establish the same handler to
+then this argument is of little use. We can, however, _establish the same handler to
 catch different types of signals and use this argument to determine which signal
-caused the handler to be invoked.
+caused the handler to be invoked_:rose:
+* Real-world applications
+should generally never call `stdio` functions from within a signal handler
 
 ```c
 //signals/intquit.c
