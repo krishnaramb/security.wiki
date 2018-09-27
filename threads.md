@@ -84,6 +84,7 @@ frame in which it resides._
 ### Pthreads data types
 * The Pthreads API defines a number of data types, some of which are listed below. We describe most of these data types in the following pages.
 ![pointer](images/pthread-data-types.PNG)
+![pointer](images/pthread-data-types1.PNG)
 
 * _A program should avoid any reliance on knowledge of the structure or contents of a variable of
 one of these types._ **In particular, we can’t compare variables of these types using
