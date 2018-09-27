@@ -166,3 +166,67 @@ may simultaneously execute on different CPUs)
 * Programs that implicitly rely on a particular order of scheduling **are open to the same sorts of race conditions** that we
 described in Section 24.4. **If we need to enforce a particular order of execution, we
 must use one of the synchronization techniques** described in Chapter 30.
+
+### Thread Termination
+* **The execution of a thread terminates in one of the following ways:**
+  - The thread’s start function performs a return specifying a return value for the
+thread.
+  - The thread calls `pthread_exit()` (described below).
+  - The thread is canceled using `pthread_cancel()` (described in Section 32.1).
+  - Any of the threads calls `exit()`, or **the main thread performs a return** (in the
+`main()` function), **which causes all threads in the process to terminate immediately**:punch::revolving_hearts::fire:
+
+* The `pthread_exit()` function terminates the calling thread, and specifies a return
+value that can be obtained in another thread by calling `pthread_join()`.:rose::sparkling_heart:
+```c
+include <pthread.h>
+
+void pthread_exit(void *retval);
+```
+* **Calling `pthread_exit()` is equivalent to performing a return in the thread’s start function**,
+with the difference **that `pthread_exit()` can be called from any function that has
+been called by the thread’s start function**:punch::punch::rose::fire:.
+
+* The `retval` argument specifies the return value for the thread. **The value pointed
+to by `retval` should not be located on the thread’s stack**:punch::punch:, _**since the contents of that
+stack become undefined on thread termination**_:hibiscus:
+* _**If the main thread calls `pthread_exit()` instead of calling `exit()` or performing a
+return, then the other threads continue to execute**_:rose:
+
+
+### Thread IDs
+* **Each thread within a process is uniquely identified by a thread ID**. This ID is
+returned to the caller of `pthread_create()`, and a thread can obtain its own ID using
+`pthread_self()`.
+```c
+include <pthread.h>
+
+pthread_t pthread_self(void);
+//Returns the thread ID of the calling thread
+```
+
+* **Thread IDs are useful within applications for the following reasons:**
+  - Various Pthreads functions use thread IDs to identify the thread on which they
+are to act. Examples of such functions include `pthread_join()`, `pthread_detach()`,
+`pthread_cancel()`, and `pthread_kill()`, all of which we describe in this and the following
+chapters.*
+  - In some applications, it can be useful to tag dynamic data structures with the
+ID of a particular thread. This can serve to identify the thread that created or
+“owns” a data structure, or can be used by one thread to identify a specific
+thread that should subsequently do something with that data structure.
+
+* The `pthread_equal()` function allows us check whether two thread IDs are the same.
+```c
+include <pthread.h>
+
+int pthread_equal(pthread_t t1, pthread_t t2);
+//Returns nonzero value if t1 and t2 are equal, otherwise 0
+* For example, to check if the ID of the calling thread matches a thread ID saved in
+the variable `tid`, we could write the following:
+```c
+if (pthread_equal(tid, pthread_self())
+  printf("tid matches self\n");
+```
+
+* The `pthread_equal()` function is needed because the `pthread_t` data type must be
+treated as opaque data so we can't use C's `==` for this purpose
