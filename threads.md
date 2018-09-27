@@ -232,3 +232,36 @@ if (pthread_equal(tid, pthread_self())
 treated as opaque data so we can't use C's `==` for this purpose
 * On Linux, `pthread_t` happens to be defined as an `unsigned
 long`, but on other implementations, it could be a pointer or a structure.
+
+* **We can’t portably use code such as the following to display a
+thread ID** (though it does work on many implementations, including Linux, and is
+sometimes useful for debugging purposes):
+```c
+pthread_t thr;
+
+printf("Thread ID = %ld\n", (long) thr); /* WRONG! */
+```
+* **In the Linux threading implementations, thread IDs are unique across processes.**
+_However, this is not necessarily the case on other implementations_, and SUSv3
+explicitly notes that _an application can’t portably use a thread ID to identify a
+thread in another process_.
+
+- [x] POSIX thread IDs are not the same as the thread IDs returned by the Linuxspecific
+`gettid()` system call. POSIX thread IDs are assigned and maintained by
+the threading implementation. The thread ID returned by `gettid()` is a number
+(similar to a process ID) that is assigned by the kernel. Although each POSIX
+thread has a unique kernel thread ID in the Linux NPTL threading implementation,
+an application generally doesn’t need to know about the kernel IDs
+(and won’t be portable if it depends on knowing them).
+
+
+### Joining with a Terminated Thread
+* The `pthread_join()` function waits for the thread identified by thread to terminate. (If
+that thread has already terminated, `pthread_join()` returns immediately.) This operation
+is termed _joining_
+```c
+include <pthread.h>
+
+int pthread_join(pthread_t thread, void **retval);
+//Returns 0 on success, or a positive error number on error
+```
