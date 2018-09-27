@@ -230,3 +230,5 @@ if (pthread_equal(tid, pthread_self())
 
 * The `pthread_equal()` function is needed because the `pthread_t` data type must be
 treated as opaque data so we can't use C's `==` for this purpose
+* On Linux, `pthread_t` happens to be defined as an `unsigned
+long`, but on other implementations, it could be a pointer or a structure.
