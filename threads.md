@@ -265,3 +265,16 @@ include <pthread.h>
 int pthread_join(pthread_t thread, void **retval);
 //Returns 0 on success, or a positive error number on error
 ```
+* **If `retval` is a non-`NULL` pointer, then it receives a copy of the terminated thread’s
+return value—that is, the value that was specified when the thread performed a
+return or called `pthread_exit()`**
+
+* Calling `pthread_join()` for a thread ID that has been previously joined can lead
+to unpredictable behavior; for example, it might instead join with a thread created
+later that happened to reuse the same thread ID.
+
+* If a thread is **not detached** (see Section 29.7), then we must join with it using
+`pthread_join()`. If we fail to do this, then, when the thread terminates, it produces
+the thread equivalent of a **zombie process** (Section 26.2). _Aside from wasting system
+resources, if enough thread zombies accumulate, we won’t be able to create additional
+threads_.
