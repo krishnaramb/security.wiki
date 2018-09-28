@@ -257,7 +257,7 @@ an application generally doesn’t need to know about the kernel IDs
 
 
 ### Joining with a Terminated Thread
-* The `pthread_join()` function waits for the thread identified by thread to terminate. (If
+* The `pthread_join()` function waits for the thread identified by `thread` to terminate. (If
 that thread has already terminated, `pthread_join()` returns immediately.) This operation
 is termed _joining_
 ```c
@@ -279,3 +279,46 @@ later that happened to reuse the same thread ID.
 the thread equivalent of a **zombie process** (Section 26.2). _Aside from wasting system
 resources, if enough thread zombies accumulate, we won’t be able to create additional
 threads_.
+* The task that `pthread_join()` performs for threads is similar to that performed
+by `waitpid()` for processes. However, there are some notable differences:
+  - **Threads are peers.** Any thread in **a process** can use `pthread_join()` to join with
+any other thread in the process. For example, if thread A creates thread B,
+which creates thread C, then it is possible for thread A to join with thread C, or
+vice versa. **This differs from the hierarchical relationship between processes.**
+When a parent process creates a child using `fork()`, it is the only process that
+can `wait()` on that child. There is no such relationship between the thread that
+calls `pthread_create()` and the resulting new thread.
+
+* The program in Listing 29-1 creates another thread and then joins with it.
+```c
+#include <pthread.h>
+#include "tlpi_hdr.h"
+
+static void *
+threadFunc(void *arg)
+{
+  char *s = (char *) arg;
+  printf("%s", s);
+  return (void *) strlen(s);
+}
+
+int
+main(int argc, char *argv[])
+{
+  pthread_t t1;
+  void *res;
+  int s;
+  s = pthread_create(&t1, NULL, threadFunc, "Hello world\n");
+  if (s != 0)
+    errExitEN(s, "pthread_create");
+
+  printf("Message from main()\n");
+  s = pthread_join(t1, &res);
+
+  if (s != 0)
+    errExitEN(s, "pthread_join");
+    
+  printf("Thread returned %ld\n", (long) res);
+  exit(EXIT_SUCCESS);
+}
+```
