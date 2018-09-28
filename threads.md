@@ -317,8 +317,41 @@ main(int argc, char *argv[])
 
   if (s != 0)
     errExitEN(s, "pthread_join");
-    
+
   printf("Thread returned %ld\n", (long) res);
   exit(EXIT_SUCCESS);
 }
 ```
+* When we run the program the above program, we see the following:
+```
+$ ./simple_thread
+Message from main()
+Hello world
+Thread returned 12
+```
+* Depending on how the two threads were scheduled, the order of the first two lines
+of output might be reversed.
+
+### Detaching a Thread
+* **By default, a thread is _joinable_, meaning that when it terminates, another thread
+can obtain its return status using `pthread_join()`**:rose:
+* _Sometimes, we don’t care about
+the thread’s return status;_ . In this case, we can mark the thread as _detached_,
+by making a call to `pthread_detach()` specifying the thread’s identifier in `thread`
+```c
+#include <pthread.h>
+
+int pthread_detach(pthread_t thread);
+//Returns 0 on success, or a positive error number on error
+```
+  * As an example of the use of `pthread_detach()`, **a thread can detach itself using the following
+call:**
+```c
+pthread_detach(pthread_self());
+```
+* Once a thread has been detached, it is no longer possible to use `pthread_join()` to
+obtain its return status, and the thread can’t be made joinable again.
+* **Detaching a thread doesn’t make it immune to a call to `exit()` in another thread
+or a `return` in the main thread.**:revolving_hearts: _**In such an event, all threads in the process are immediately terminated, regardless of whether they are joinable or detached**_:punch::punch:. _To put
+things another way, `pthread_detach()` simply controls what happens after a thread
+terminates, not how or when it terminates_.
