@@ -55,7 +55,10 @@ main(int argc, char *argv[])
   exit(EXIT_SUCCESS);
 }
 ```
-![pointer](images\threads_wo_sync.PNG)
+![pointer](images/threads_wo_sync.PNG)
+
+
+
 
 * When we run the above program  specifying that each thread should increment
 the variable 1000 times, all seems well:
