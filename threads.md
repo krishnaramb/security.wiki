@@ -180,7 +180,7 @@ thread.
 * The `pthread_exit()` function terminates the calling thread, and specifies a return
 value that can be obtained in another thread by calling `pthread_join()`.:rose::sparkling_heart:
 ```c
-include <pthread.h>
+#include <pthread.h>
 
 void pthread_exit(void *retval);
 ```
@@ -199,8 +199,9 @@ return, then the other threads continue to execute**_:rose:
 * **Each thread within a process is uniquely identified by a thread ID**. This ID is
 returned to the caller of `pthread_create()`, and a thread can obtain its own ID using
 `pthread_self()`.
+
 ```c
-include <pthread.h>
+#include <pthread.h>
 
 pthread_t pthread_self(void);
 //Returns the thread ID of the calling thread
@@ -218,10 +219,11 @@ thread that should subsequently do something with that data structure.
 
 * The `pthread_equal()` function allows us check whether two thread IDs are the same.
 ```c
-include <pthread.h>
+#include <pthread.h>
 
 int pthread_equal(pthread_t t1, pthread_t t2);
 //Returns nonzero value if t1 and t2 are equal, otherwise 0
+```
 * For example, to check if the ID of the calling thread matches a thread ID saved in
 the variable `tid`, we could write the following:
 ```c
